@@ -1,0 +1,1952 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AntiCoag AR — RFE 2026</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="AntiCoag AR">
+<meta name="theme-color" content="#0f1117">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+
+<style>
+  :root {
+    --bg:#0f1117;--bg2:#181c27;--bg3:#1e2333;--card:#1a1f2e;
+    --border:rgba(255,255,255,0.08);--border2:rgba(255,255,255,0.15);
+    --text:#e8eaf0;--text2:#9ba3b8;--text3:#5a6070;
+    --accent:#3d8bff;--accent2:#5ba0ff;
+    --green:#2ecc8a;--orange:#f0913a;--red:#e85555;--yellow:#f5c842;--purple:#9b6dff;--teal:#28c5c5;
+    --radius:10px;--radius2:14px;
+    --fs:15px;--fs-sm:13px;--fs-xs:12px;--fs-lg:17px;--fs-xl:20px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{font-family:'SF Pro Display','Segoe UI',system-ui,sans-serif;background:var(--bg);color:var(--text);min-height:100vh;font-size:var(--fs);}
+  .header{background:var(--bg2);border-bottom:1px solid var(--border);padding:14px 20px;display:flex;align-items:center;gap:12px;position:sticky;top:0;z-index:100;}
+  .header-logo{width:36px;height:36px;background:linear-gradient(135deg,#3d8bff,#5ba0ff);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:17px;font-weight:700;color:#fff;flex-shrink:0;}
+  .header-title{font-size:var(--fs-lg);font-weight:600;color:var(--text);}
+  .header-sub{font-size:var(--fs-xs);color:var(--text2);margin-top:1px;}
+  .header-badge{margin-left:auto;background:rgba(46,204,138,0.15);color:var(--green);border:1px solid rgba(46,204,138,0.3);border-radius:20px;font-size:11px;font-weight:700;padding:4px 11px;letter-spacing:0.5px;}
+  .nav{display:flex;gap:4px;padding:14px 14px 0;background:var(--bg);overflow-x:auto;scrollbar-width:none;}
+  .nav::-webkit-scrollbar{display:none;}
+  .nav-btn{flex-shrink:0;padding:9px 16px;border-radius:8px;border:1px solid var(--border);background:var(--bg2);color:var(--text2);font-size:var(--fs-sm);font-weight:500;cursor:pointer;transition:all .18s;}
+  .nav-btn.active{background:var(--accent);border-color:var(--accent);color:#fff;}
+  .nav-btn:hover:not(.active){border-color:var(--border2);color:var(--text);}
+  .section{display:none;padding:16px;}
+  .section.active{display:block;}
+  .mol-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(155px,1fr));gap:10px;margin-bottom:20px;}
+  .mol-cat-title{font-size:11px;font-weight:700;letter-spacing:1px;color:var(--text3);margin:18px 0 8px;text-transform:uppercase;}
+  .mol-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:13px;cursor:pointer;transition:all .18s;}
+  .mol-card:hover{border-color:var(--border2);transform:translateY(-1px);}
+  .mol-card-dci{font-size:var(--fs-sm);font-weight:700;color:var(--text);}
+  .mol-card-brand{font-size:var(--fs-xs);color:var(--text2);margin-top:2px;}
+  .mol-card-tag{display:inline-block;margin-top:6px;font-size:11px;font-weight:600;padding:2px 8px;border-radius:12px;}
+  .tag-aod{background:rgba(61,139,255,0.15);color:var(--accent2);}
+  .tag-avk{background:rgba(155,109,255,0.15);color:var(--purple);}
+  .tag-hbpm{background:rgba(46,204,138,0.15);color:var(--green);}
+  .tag-hnf{background:rgba(40,197,197,0.15);color:var(--teal);}
+  .tag-aap{background:rgba(240,145,58,0.15);color:var(--orange);}
+  .tag-autre{background:rgba(245,200,66,0.15);color:var(--yellow);}
+  .fiche-header{display:flex;align-items:center;gap:12px;margin-bottom:16px;}
+  .back-btn{background:var(--bg2);border:1px solid var(--border);border-radius:8px;padding:7px 13px;font-size:var(--fs-sm);color:var(--text2);cursor:pointer;display:flex;align-items:center;gap:6px;}
+  .back-btn:hover{color:var(--text);border-color:var(--border2);}
+  .fiche-dci{font-size:var(--fs-xl);font-weight:700;color:var(--text);}
+  .fiche-brand{font-size:var(--fs-sm);color:var(--text2);}
+  .fiche-tabs{display:flex;gap:4px;margin-bottom:16px;overflow-x:auto;scrollbar-width:none;}
+  .fiche-tabs::-webkit-scrollbar{display:none;}
+  .ftab{flex-shrink:0;padding:8px 15px;border-radius:7px;border:1px solid var(--border);background:transparent;color:var(--text2);font-size:var(--fs-sm);font-weight:500;cursor:pointer;transition:all .15s;}
+  .ftab.active{background:var(--bg3);border-color:var(--border2);color:var(--text);}
+  .info-block{background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius);padding:15px;margin-bottom:10px;}
+  .info-block-title{font-size:11px;font-weight:700;letter-spacing:0.8px;text-transform:uppercase;color:var(--text3);margin-bottom:10px;}
+  .info-row{display:flex;justify-content:space-between;align-items:baseline;padding:6px 0;border-bottom:1px solid var(--border);font-size:var(--fs-sm);gap:8px;}
+  .info-row:last-child{border-bottom:none;}
+  .info-label{color:var(--text2);flex-shrink:0;max-width:45%;}
+  .info-value{color:var(--text);font-weight:500;text-align:right;}
+  .alert-block{border-radius:var(--radius);padding:11px 14px;margin-bottom:10px;font-size:var(--fs-sm);line-height:1.55;display:flex;gap:9px;align-items:flex-start;}
+  .alert-red{background:rgba(232,85,85,0.1);border:1px solid rgba(232,85,85,0.25);color:#f09090;}
+  .alert-orange{background:rgba(240,145,58,0.1);border:1px solid rgba(240,145,58,0.25);color:#f5b070;}
+  .alert-green{background:rgba(46,204,138,0.1);border:1px solid rgba(46,204,138,0.25);color:#5dd8a0;}
+  .alert-blue{background:rgba(61,139,255,0.1);border:1px solid rgba(61,139,255,0.25);color:#80b5ff;}
+  .alert-purple{background:rgba(155,109,255,0.1);border:1px solid rgba(155,109,255,0.3);color:#c4a0ff;}
+  .alert-icon{font-size:15px;flex-shrink:0;margin-top:1px;}
+  .calc-form{background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius2);padding:16px;margin-bottom:12px;}
+  .calc-form label{font-size:var(--fs-sm);color:var(--text2);font-weight:500;display:block;margin-bottom:6px;}
+  .calc-form select,.calc-form input[type=number],.calc-form input[type=text]{width:100%;background:var(--bg3);border:1px solid var(--border);border-radius:7px;padding:10px 13px;font-size:var(--fs-sm);color:var(--text);margin-bottom:13px;outline:none;}
+  .calc-form select:focus,.calc-form input:focus{border-color:var(--accent);}
+  .calc-form .form-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+  .calc-result{background:linear-gradient(135deg,rgba(61,139,255,0.12),rgba(61,139,255,0.06));border:1px solid rgba(61,139,255,0.25);border-radius:var(--radius2);padding:16px;}
+  .calc-result-title{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.8px;color:var(--accent2);margin-bottom:10px;}
+  .calc-dose{font-size:var(--fs-xl);font-weight:700;color:var(--text);margin-bottom:5px;}
+  .calc-sub{font-size:var(--fs-sm);color:var(--text2);}
+  .calc-btn{width:100%;background:var(--accent);border:none;border-radius:8px;padding:12px;font-size:var(--fs);font-weight:600;color:#fff;cursor:pointer;margin-top:4px;transition:background .15s;}
+  .calc-btn:hover{background:var(--accent2);}
+  .wizard{background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius2);padding:16px;}
+  .wizard-title{font-size:var(--fs);font-weight:600;color:var(--text);margin-bottom:14px;}
+  .wizard-opts{display:flex;flex-direction:column;gap:8px;}
+  .wizard-opt{background:var(--bg3);border:1px solid var(--border);border-radius:8px;padding:12px 15px;cursor:pointer;font-size:var(--fs-sm);color:var(--text);transition:all .15s;}
+  .wizard-opt:hover{border-color:var(--accent);color:var(--accent2);}
+  .wizard-opt.selected{border-color:var(--accent);background:rgba(61,139,255,0.08);color:var(--accent2);}
+  .wizard-opt small{display:block;color:var(--text3);font-size:11px;margin-top:3px;font-weight:normal;}
+  .wizard-nav{display:flex;gap:8px;margin-top:14px;}
+  .wizard-nav button{flex:1;padding:10px;border-radius:8px;font-size:var(--fs-sm);font-weight:600;cursor:pointer;border:1px solid var(--border);background:var(--bg3);color:var(--text2);transition:all .15s;}
+  .wizard-nav .next-btn{background:var(--accent);border-color:var(--accent);color:#fff;}
+  .wizard-nav .next-btn:hover{background:var(--accent2);}
+  .wizard-progress{display:flex;gap:4px;margin-bottom:14px;}
+  .wp-dot{flex:1;height:3px;border-radius:3px;background:var(--border);transition:background .2s;}
+  .wp-dot.done{background:var(--accent);}
+  .result-card{background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius2);overflow:hidden;margin-top:12px;}
+  .result-header{background:var(--bg3);padding:13px 16px;border-bottom:1px solid var(--border);}
+  .result-header-title{font-size:var(--fs-sm);font-weight:700;color:var(--text);}
+  .result-body{padding:15px 16px;}
+  .result-delay{font-size:22px;font-weight:700;color:var(--accent2);margin-bottom:4px;}
+  .result-delay-label{font-size:var(--fs-sm);color:var(--text2);}
+  .result-detail-row{display:flex;align-items:flex-start;gap:9px;font-size:var(--fs-sm);color:var(--text2);padding:6px 0;border-bottom:1px solid var(--border);line-height:1.5;}
+  .result-detail-row:last-child{border-bottom:none;}
+  .dot-accent{color:var(--accent);font-size:16px;flex-shrink:0;margin-top:2px;}
+  .dot-green{color:var(--green);}
+  .dot-red{color:var(--red);}
+  .dot-orange{color:var(--orange);}
+  .section-block{margin-top:14px;padding-top:10px;border-top:1px dashed var(--border);}
+  .section-block-title{font-size:11px;font-weight:700;letter-spacing:0.8px;text-transform:uppercase;color:var(--text3);margin-bottom:8px;}
+  .cal-step{display:flex;align-items:flex-start;gap:10px;padding:7px 0;border-bottom:1px solid var(--border);font-size:var(--fs-sm);}
+  .cal-step:last-child{border-bottom:none;}
+  .cal-day{min-width:46px;background:var(--bg3);padding:3px 8px;border-radius:5px;font-weight:700;text-align:center;font-size:11px;color:var(--accent2);}
+  .cal-txt{color:var(--text);line-height:1.45;flex:1;}
+  .table-wrap{overflow-x:auto;border-radius:var(--radius);border:1px solid var(--border);}
+  .data-table{width:100%;border-collapse:collapse;font-size:var(--fs-sm);min-width:480px;}
+  .data-table th{background:var(--bg3);color:var(--text2);font-weight:600;padding:9px 12px;text-align:left;border-bottom:1px solid var(--border);white-space:nowrap;}
+  .data-table td{padding:9px 12px;border-bottom:1px solid var(--border);color:var(--text);vertical-align:top;line-height:1.5;}
+  .data-table tr:last-child td{border-bottom:none;}
+  .sec-title{font-size:19px;font-weight:700;color:var(--text);margin-bottom:4px;}
+  .sec-sub{font-size:var(--fs-sm);color:var(--text2);margin-bottom:16px;}
+  .spec-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:13px 15px;margin-bottom:8px;cursor:pointer;transition:all .15s;}
+  .spec-card:hover{border-color:var(--border2);}
+  .spec-card-title{font-size:var(--fs-sm);font-weight:700;color:var(--text);display:flex;justify-content:space-between;align-items:center;}
+  .spec-card-detail{margin-top:10px;display:none;}
+  .spec-card.open .spec-card-detail{display:block;}
+  .spec-card.open .chev{transform:rotate(180deg);}
+  .chev{transition:transform 0.2s;display:inline-block;color:var(--text3);}
+  .risk-list{list-style:none;padding:0;margin:0;}
+  .risk-list li{padding:6px 0;border-bottom:1px solid var(--border);font-size:var(--fs-sm);color:var(--text2);line-height:1.5;}
+  .risk-list li:last-child{border-bottom:none;}
+  .risk-list li strong{color:var(--text);}
+  .risk-col{display:grid;grid-template-columns:1fr;gap:10px;}
+  @media(min-width:640px){.risk-col{grid-template-columns:1fr 1fr;}}
+  .risk-box{background:var(--bg3);padding:12px;border-radius:8px;border:1px solid var(--border);}
+  .risk-box-h{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.5px;margin-bottom:8px;}
+  .risk-box-h.low{color:var(--green);}
+  .risk-box-h.hi{color:var(--red);}
+  .risk-box-h.veryhi{color:#ff7b9c;}
+  .complex-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius2);padding:14px;margin-bottom:10px;cursor:pointer;transition:all .15s;}
+  .complex-card:hover{border-color:var(--border2);transform:translateY(-1px);}
+  .complex-title{font-size:var(--fs-sm);font-weight:700;color:var(--text);margin-bottom:4px;}
+  .complex-sub{font-size:var(--fs-sm);color:var(--text2);line-height:1.5;}
+  @media(max-width:420px){
+    .mol-grid{grid-template-columns:repeat(2,1fr);}
+    .calc-form .form-row{grid-template-columns:1fr;}
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-logo">AC</div>
+  <div>
+    <div class="header-title">AntiCoag AR</div>
+    <div class="header-sub">Anesthésie — Réanimation</div>
+  </div>
+  <div class="header-badge">RFE 2026</div>
+</div>
+
+<div class="nav">
+  <button class="nav-btn active" onclick="showSection('dashboard',this)">Synthèse</button>
+  <button class="nav-btn" onclick="showSection('molecules',this)">Molécules</button>
+  <button class="nav-btn" onclick="showSection('preop',this)">Arrêt préop</button>
+  <button class="nav-btn" onclick="showSection('chir',this)">Chirurgies</button>
+  <button class="nav-btn" onclick="showSection('prescription',this)">Prescription</button>
+  <button class="nav-btn" onclick="showSection('postop',this)">Reprise postop</button>
+  <button class="nav-btn" onclick="showSection('antagon',this)">Antagonisation</button>
+  <button class="nav-btn" onclick="showSection('tih',this)">TIH</button>
+  <button class="nav-btn" onclick="showSection('urg',this)">Urgences</button>
+  <button class="nav-btn" onclick="showSection('irc',this)">IRC & Poids</button>
+  <button class="nav-btn" onclick="showSection('complex',this)">Cas complexes</button>
+</div>
+
+<!-- DASHBOARD / SYNTHÈSE DYNAMIQUE -->
+<div class="section active" id="section-dashboard">
+  <div class="sec-title">Synthèse dynamique</div>
+  <div class="sec-sub">Renseigner le patient → conduite à tenir complète selon RFE SFAR/GIHP 2026</div>
+
+  <div class="calc-form">
+    <label>Anticoagulant / antiagrégant</label>
+    <select id="ds-mol">
+      <option value="">— Sélectionner —</option>
+      <optgroup label="AOD (anticoagulants oraux directs)">
+        <option value="apixaban">Apixaban (Eliquis®)</option>
+        <option value="rivaroxaban">Rivaroxaban (Xarelto®)</option>
+        <option value="dabigatran">Dabigatran (Pradaxa®)</option>
+      </optgroup>
+      <optgroup label="AVK (antivitamines K)">
+        <option value="warfarine">Warfarine (Coumadine®)</option>
+        <option value="fluindione">Fluindione (Previscan®)</option>
+        <option value="acenocoumarol">Acénocoumarol (Sintrom®)</option>
+      </optgroup>
+      <optgroup label="AAP (antiagrégants plaquettaires)">
+        <option value="aspirine-1">Aspirine (Kardégic®) — prévention primaire</option>
+        <option value="aspirine-2">Aspirine (Kardégic®) — prévention secondaire</option>
+        <option value="clopidogrel">Clopidogrel (Plavix®)</option>
+        <option value="prasugrel">Prasugrel (Efient®)</option>
+        <option value="ticagrelor">Ticagrelor (Brilique®)</option>
+      </optgroup>
+    </select>
+
+    <label>Indication de l'anticoagulation</label>
+    <select id="ds-indic">
+      <option value="">— Sélectionner —</option>
+      <option value="fa">FA non valvulaire</option>
+      <option value="fa-avc">FA avec ATCD AVC / AIT / embolie systémique</option>
+      <option value="valve">Valve cardiaque mécanique</option>
+      <option value="mtev-lt3m">MTEV (EP/TVP proximale) &lt; 3 mois</option>
+      <option value="mtev-gt3m">MTEV (EP/TVP proximale) ≥ 3 mois</option>
+      <option value="coronaire">Coronaropathie / stent (AAP)</option>
+      <option value="complex">Situation complexe (SAPL, HTP-TEC, thrombophilie majeure, TIH, LVAD...)</option>
+      <option value="autre">Autre indication</option>
+    </select>
+
+    <label>Risque hémorragique de la procédure</label>
+    <select id="ds-rh">
+      <option value="">— Sélectionner —</option>
+      <option value="faible">Faible</option>
+      <option value="eleve">Élevé</option>
+      <option value="tres-eleve">Très élevé (neurochir intracrânienne, procédure neuraxiale)</option>
+    </select>
+
+    <div class="form-row">
+      <div>
+        <label>Poids (kg)</label>
+        <input type="number" id="ds-poids" placeholder="70" min="30" max="200">
+      </div>
+      <div>
+        <label>DFG (ml/min/1.73m²)</label>
+        <input type="number" id="ds-dfg" placeholder="90" min="0" max="200">
+      </div>
+    </div>
+
+    <label>ALR prévue ?</label>
+    <select id="ds-alr">
+      <option value="non">Non</option>
+      <option value="neuraxial">Rachianesthésie / péridurale / PL</option>
+      <option value="profond">Bloc périphérique profond</option>
+      <option value="superficiel">Bloc périphérique superficiel / compressible</option>
+    </select>
+  </div>
+
+  <button class="calc-btn" onclick="dsGenerate()">Générer la synthèse</button>
+  <div id="ds-result" style="margin-top:14px;"></div>
+</div>
+
+<!-- MOLÉCULES -->
+<div class="section" id="section-molecules">
+  <div id="mol-list">
+    <p class="mol-cat-title">Anticoagulants oraux directs (AOD)</p>
+    <div class="mol-grid">
+      <div class="mol-card" onclick="showFiche('apixaban')"><div class="mol-card-dci">Apixaban</div><div class="mol-card-brand">Eliquis®</div><span class="mol-card-tag tag-aod">Anti Xa</span></div>
+      <div class="mol-card" onclick="showFiche('rivaroxaban')"><div class="mol-card-dci">Rivaroxaban</div><div class="mol-card-brand">Xarelto®</div><span class="mol-card-tag tag-aod">Anti Xa</span></div>
+      <div class="mol-card" onclick="showFiche('dabigatran')"><div class="mol-card-dci">Dabigatran</div><div class="mol-card-brand">Pradaxa®</div><span class="mol-card-tag tag-aod">Anti IIa</span></div>
+    </div>
+    <p class="mol-cat-title">Antivitamines K (AVK)</p>
+    <div class="mol-grid">
+      <div class="mol-card" onclick="showFiche('warfarine')"><div class="mol-card-dci">Warfarine</div><div class="mol-card-brand">Coumadine®</div><span class="mol-card-tag tag-avk">AVK</span></div>
+      <div class="mol-card" onclick="showFiche('fluindione')"><div class="mol-card-dci">Fluindione</div><div class="mol-card-brand">Previscan®</div><span class="mol-card-tag tag-avk">AVK</span></div>
+      <div class="mol-card" onclick="showFiche('acenocoumarol')"><div class="mol-card-dci">Acénocoumarol</div><div class="mol-card-brand">Sintrom®</div><span class="mol-card-tag tag-avk">AVK</span></div>
+    </div>
+    <p class="mol-cat-title">HBPM</p>
+    <div class="mol-grid">
+      <div class="mol-card" onclick="showFiche('enoxaparine')"><div class="mol-card-dci">Énoxaparine</div><div class="mol-card-brand">Lovenox®</div><span class="mol-card-tag tag-hbpm">HBPM</span></div>
+      <div class="mol-card" onclick="showFiche('tinzaparine')"><div class="mol-card-dci">Tinzaparine</div><div class="mol-card-brand">Innohep®</div><span class="mol-card-tag tag-hbpm">HBPM</span></div>
+      <div class="mol-card" onclick="showFiche('dalteparine')"><div class="mol-card-dci">Daltéparine</div><div class="mol-card-brand">Fragmin®</div><span class="mol-card-tag tag-hbpm">HBPM</span></div>
+      <div class="mol-card" onclick="showFiche('nadroparine')"><div class="mol-card-dci">Nadroparine</div><div class="mol-card-brand">Fraxiparine®</div><span class="mol-card-tag tag-hbpm">HBPM</span></div>
+    </div>
+    <p class="mol-cat-title">HNF & Pentasaccharide</p>
+    <div class="mol-grid">
+      <div class="mol-card" onclick="showFiche('hnf')"><div class="mol-card-dci">HNF</div><div class="mol-card-brand">Calciparine® / IVSE</div><span class="mol-card-tag tag-hnf">HNF</span></div>
+      <div class="mol-card" onclick="showFiche('fondaparinux')"><div class="mol-card-dci">Fondaparinux</div><div class="mol-card-brand">Arixtra®</div><span class="mol-card-tag tag-hnf">Pentasacc.</span></div>
+    </div>
+    <p class="mol-cat-title">Anticoagulants alternatifs (TIH, hépatopathie...)</p>
+    <div class="mol-grid">
+      <div class="mol-card" onclick="showFiche('argatroban')"><div class="mol-card-dci">Argatroban</div><div class="mol-card-brand">Arganova®</div><span class="mol-card-tag tag-autre">Anti IIa IV</span></div>
+      <div class="mol-card" onclick="showFiche('danaparoide')"><div class="mol-card-dci">Danaparoïde</div><div class="mol-card-brand">Orgaran®</div><span class="mol-card-tag tag-autre">Anti Xa</span></div>
+    </div>
+    <p class="mol-cat-title">Antiagrégants plaquettaires (AAP)</p>
+    <div class="mol-grid">
+      <div class="mol-card" onclick="showFiche('aspirine')"><div class="mol-card-dci">Aspirine</div><div class="mol-card-brand">Kardégic®</div><span class="mol-card-tag tag-aap">COX-1</span></div>
+      <div class="mol-card" onclick="showFiche('clopidogrel')"><div class="mol-card-dci">Clopidogrel</div><div class="mol-card-brand">Plavix®</div><span class="mol-card-tag tag-aap">P2Y12</span></div>
+      <div class="mol-card" onclick="showFiche('prasugrel')"><div class="mol-card-dci">Prasugrel</div><div class="mol-card-brand">Efient®</div><span class="mol-card-tag tag-aap">P2Y12</span></div>
+      <div class="mol-card" onclick="showFiche('ticagrelor')"><div class="mol-card-dci">Ticagrelor</div><div class="mol-card-brand">Brilique®</div><span class="mol-card-tag tag-aap">P2Y12</span></div>
+    </div>
+  </div>
+
+  <div id="mol-fiche" style="display:none;">
+    <div class="fiche-header">
+      <button class="back-btn" onclick="hideFiche()">← Retour</button>
+      <div><div class="fiche-dci" id="fiche-dci"></div><div class="fiche-brand" id="fiche-brand"></div></div>
+    </div>
+    <div class="fiche-tabs" id="fiche-tabs"></div>
+    <div id="fiche-content"></div>
+  </div>
+</div>
+
+<!-- ARRÊT PRÉOP -->
+<div class="section" id="section-preop">
+  <div class="sec-title">Arrêt préopératoire — Wizard</div>
+  <div class="sec-sub">Algorithme SFAR/GIHP 2026 — risque hémorragique dichotomique</div>
+  <div class="wizard" id="preop-wizard">
+    <div class="wizard-progress" id="preop-progress"></div>
+    <div id="preop-steps"></div>
+    <div class="wizard-nav" id="preop-nav"></div>
+  </div>
+  <div id="preop-result"></div>
+</div>
+
+<!-- CHIRURGIES -->
+<div class="section" id="section-chir">
+  <div class="sec-title">Classification par spécialité</div>
+  <div class="sec-sub">RFE 2026 — risque hémorragique par spécialité chirurgicale & interventionnelle</div>
+  <div class="alert-blue alert-block"><span class="alert-icon">ℹ</span><div><strong>RFE 2026 — classification dichotomique :</strong> faible (poursuite AOD = pas de prise matin ni veille au soir / AVK en zone thérapeutique) vs élevé (arrêt des anticoagulants). Sous-catégorie "très élevé" : neurochirurgie intracrânienne et procédures neuraxiales (objectif INR ≤1,2 / AOD J-5).</div></div>
+  <div id="chir-list"></div>
+</div>
+
+<!-- PRESCRIPTION -->
+<div class="section" id="section-prescription">
+  <div class="sec-title">Prescription</div>
+  <div class="sec-sub">Calcul de dose RFE 2026 — poids, DFG, poids extrêmes</div>
+  <div class="calc-form">
+    <label>Molécule & indication</label>
+    <select id="presc-mol" onchange="calcDose()">
+      <option value="">— Sélectionner —</option>
+      <optgroup label="HBPM curatif">
+        <option value="enox-cur">Énoxaparine — Curatif</option>
+        <option value="tinza-cur">Tinzaparine — Curatif</option>
+        <option value="dalt-cur">Daltéparine — Curatif</option>
+      </optgroup>
+      <optgroup label="HBPM préventif">
+        <option value="enox-prev">Énoxaparine — Préventif</option>
+        <option value="tinza-prev">Tinzaparine — Préventif</option>
+      </optgroup>
+      <optgroup label="HNF">
+        <option value="hnf-ivse-cur">HNF IVSE — Curatif (standard)</option>
+        <option value="hnf-ivse-periop">HNF IVSE — Curatif péri-procédural (Table 10 RFE)</option>
+        <option value="hnf-sc-cur">HNF SC curatif — Relais préop (333 puis 250 UI/kg/12h)</option>
+        <option value="hnf-sc-prev">HNF SC préventif (Calciparine®)</option>
+      </optgroup>
+      <optgroup label="AOD">
+        <option value="apixa-fa">Apixaban — FA</option>
+        <option value="apixa-mtev">Apixaban — TVP/EP</option>
+        <option value="riva-fa">Rivaroxaban — FA</option>
+        <option value="riva-mtev">Rivaroxaban — TVP/EP</option>
+        <option value="dabi-fa">Dabigatran — FA / TVP-EP</option>
+      </optgroup>
+      <optgroup label="Fondaparinux">
+        <option value="fonda-prev">Fondaparinux — Préventif</option>
+        <option value="fonda-cur">Fondaparinux — Curatif</option>
+      </optgroup>
+      <optgroup label="Anticoagulants alternatifs (TIH)">
+        <option value="argatroban">Argatroban (Arganova®) IVSE</option>
+        <option value="danaparoide">Danaparoïde (Orgaran®)</option>
+      </optgroup>
+    </select>
+    <div class="form-row">
+      <div><label>Poids (kg)</label><input type="number" id="presc-poids" placeholder="70" min="30" max="250" oninput="calcDose()"></div>
+      <div><label>DFG (ml/min/1.73m²)</label><input type="number" id="presc-dfg" placeholder="90" min="0" max="200" oninput="calcDose()"></div>
+    </div>
+    <button class="calc-btn" onclick="calcDose()">Calculer la dose</button>
+  </div>
+  <div id="presc-result" style="display:none;" class="calc-result">
+    <div class="calc-result-title">Prescription recommandée</div>
+    <div class="calc-dose" id="result-dose"></div>
+    <div class="calc-sub" id="result-sub"></div>
+    <div id="result-extra" style="margin-top:12px;"></div>
+  </div>
+</div>
+
+<!-- REPRISE POSTOP -->
+<div class="section" id="section-postop">
+  <div class="sec-title">Reprise postopératoire</div>
+  <div class="sec-sub">RFE 2026 — reprise différée 48-72h pour risque H élevé (nouveauté majeure)</div>
+
+  <div class="info-block">
+    <div class="info-block-title">Reprise AVK — règles générales</div>
+    <div class="result-detail-row"><span class="dot-accent dot-green">●</span><span><strong>R4.1</strong> — Après procédure à risque H élevé : reprendre AVK dans les <strong>24 premières heures</strong>, à la posologie habituelle, SANS dose de charge.</span></div>
+    <div class="result-detail-row"><span class="dot-accent">●</span><span><strong>R4.2</strong> — Si reprise AVK impossible dans 24h : héparines curatives (HBPM de préférence à HNF), idéalement entre <strong>48 et 72h</strong> postop.</span></div>
+    <div class="result-detail-row"><span class="dot-accent">●</span><span><strong>R4.3</strong> — Si héparines curatives postop : arrêt dès <strong>1er INR ≥ 2</strong>.</span></div>
+    <div class="result-detail-row"><span class="dot-accent dot-orange">●</span><span><strong>R4.4</strong> — Chevauchement HBPM+AVK non acceptable dans la 1ère semaine (ex: PTH, chir rachis, éventration complexe) : différer la reprise AVK de quelques jours après la reprise des héparines.</span></div>
+  </div>
+
+  <div class="info-block">
+    <div class="info-block-title">Reprise AOD — règles générales</div>
+    <div class="result-detail-row"><span class="dot-accent dot-green">●</span><span><strong>R4.5 — Nouveauté RFE 2026 :</strong> Après procédure à risque H élevé, reprendre l'AOD idéalement entre <strong>48h et 72h</strong> postop selon son schéma habituel (plus tôt = sur-risque hémorragique).</span></div>
+    <div class="result-detail-row"><span class="dot-accent">●</span><span><strong>R4.6</strong> — Si reprise AOD impossible : héparines curatives (HBPM de préférence), 48-72h postop.</span></div>
+    <div class="result-detail-row"><span class="dot-accent">●</span><span>Pas de chevauchement AOD ↔ héparines. AOD démarré à la place de l'injection HBPM, ou 3h après arrêt HNF IVSE.</span></div>
+  </div>
+
+  <div class="info-block">
+    <div class="info-block-title">Reprise par indication</div>
+    <div class="result-detail-row"><span class="dot-accent">●</span><span><strong>FA (AVK ou AOD)</strong> : pas de relais post-procédural (quelle que soit l'histoire, incluant ATCD AVC). AVK: reprise &lt;24h. AOD: 48-72h postop.</span></div>
+    <div class="result-detail-row"><span class="dot-accent">●</span><span><strong>Valve mécanique aortique double ailettes + RS + pas d'ATCD thrombotique</strong> : pas de relais post si AVK reprise dans les 24h.</span></div>
+    <div class="result-detail-row"><span class="dot-accent dot-orange">●</span><span><strong>Autres valves mécaniques</strong> : relais HBPM <strong>2 inj/j</strong> (préférée à HNF) 48-72h postop, arrêtée au 1er INR ≥ 2.</span></div>
+    <div class="result-detail-row"><span class="dot-accent">●</span><span><strong>MTEV — AVK + (EP/TVP &lt;3 mois OU déficit PC/PS)</strong> : relais HBPM curative 48-72h postop, arrêt au 1er INR ≥ 2.</span></div>
+    <div class="result-detail-row"><span class="dot-accent">●</span><span><strong>MTEV — autres cas</strong> : pas de relais si AVK reprise dans les 24h.</span></div>
+  </div>
+
+  <div class="info-block">
+    <div class="info-block-title">Thromboprophylaxie veineuse</div>
+    <div class="result-detail-row"><span class="dot-accent dot-green">●</span><span><strong>R4.7</strong> — Dans l'attente de l'anticoagulation curative : thromboprophylaxie post-procédurale selon indications et modalités habituelles.</span></div>
+    <div class="result-detail-row"><span class="dot-accent">●</span><span>Interruption dès que le patient est anticoagulé de façon curative (HBPM/HNF/AOD curatif ou INR ≥ 2).</span></div>
+    <div class="result-detail-row"><span class="dot-accent dot-orange">●</span><span><strong>R7.14</strong> — Si risque H élevé + risque thromboembolique veineux élevé : compression pneumatique intermittente per- et postopératoire en association.</span></div>
+    <div class="result-detail-row"><span class="dot-accent dot-red">●</span><span><strong>R7.15</strong> — Contentions élastiques graduées : NON recommandées pour thromboprophylaxie péri-procédurale.</span></div>
+  </div>
+</div>
+
+<!-- ANTAGONISATION -->
+<div class="section" id="section-antagon">
+  <div class="sec-title">Antagonisation</div>
+  <div class="sec-sub">Hémorragie grave / chirurgie urgente — RFE 2026 + GIHP 2025 (urgences)</div>
+
+  <div class="info-block">
+    <div class="info-block-title">AVK — Antagonisation</div>
+    <div class="info-row"><span class="info-label">Hémorragie grave</span><span class="info-value">CCP 25 UI/kg IV (max 50 UI/kg) + Vit K 10 mg IV ou PO</span></div>
+    <div class="info-row"><span class="info-label">Chirurgie urgente</span><span class="info-value">CCP 25 UI/kg IV + Vit K 5-10 mg PO/IV</span></div>
+    <div class="info-row"><span class="info-label">Surdosage asymptomatique</span><span class="info-value">Vit K 1-5 mg PO selon INR (cf protocole HAS)</span></div>
+    <div class="info-row"><span class="info-label">Pré-procédural si INR &gt; seuil à J-1</span><span class="info-value">Vit K 2-5 mg PO + INR à J0 matin</span></div>
+    <div class="info-row"><span class="info-label">Vitamine K</span><span class="info-value">PO préférée à IV (risque anaphylactique 3/10 000 IV)</span></div>
+    <div class="info-row"><span class="info-label">Contrôle post-CCP</span><span class="info-value">INR à 30 min puis H6</span></div>
+    <div class="alert-orange alert-block" style="margin-top:8px;"><span class="alert-icon">⚠</span><div>La dose de 1 mg de Vit K est insuffisante pour corriger l'INR (étude). Doses 2-5 mg recommandées.</div></div>
+  </div>
+
+  <div class="info-block">
+    <div class="info-block-title">AOD anti-Xa (apixaban, rivaroxaban) — Antagonisation</div>
+    <div class="info-row"><span class="info-label">Antidote spécifique</span><span class="info-value">Andexanet alfa — NON disponible en France actuellement</span></div>
+    <div class="info-row"><span class="info-label">Hémorragie grave (sans antidote)</span><span class="info-value">CCP 25-50 UI/kg IV OU FEIBA® 30-50 UI/kg</span></div>
+    <div class="info-row"><span class="info-label">Chirurgie non programmée — concentration &lt;30 ng/mL</span><span class="info-value">Pas d'antagonisation</span></div>
+    <div class="info-row"><span class="info-label">Chirurgie non programmée — concentration ≥30 ng/mL ou non disponible</span><span class="info-value">Discuter CCP 25-50 UI/kg si geste à fort risque H</span></div>
+    <div class="info-row"><span class="info-label">Acide tranexamique (Exacyl®)</span><span class="info-value">15-30 mg/kg IV (1g IV en pratique) — geste hémostatique</span></div>
+    <div class="alert-blue alert-block" style="margin-top:8px;"><span class="alert-icon">ℹ</span><div>Dosage anti-Xa AOD spécifique (apixaban, rivaroxaban) en ng/mL = aide à la décision. Seuil 30 ng/mL (50 selon contextes) = sécurité hémostatique.</div></div>
+  </div>
+
+  <div class="info-block">
+    <div class="info-block-title">Dabigatran — Antagonisation</div>
+    <div class="info-row"><span class="info-label">Antidote spécifique</span><span class="info-value">Idarucizumab (Praxbind®) 5 g IV (2×2,5g)</span></div>
+    <div class="info-row"><span class="info-label">Indication</span><span class="info-value">Hémorragie grave OU chirurgie urgente non différable</span></div>
+    <div class="info-row"><span class="info-label">Action</span><span class="info-value">Réversion immédiate, durée ~24h</span></div>
+    <div class="info-row"><span class="info-label">Charbon activé</span><span class="info-value">Si dernière prise &lt;6h : 1 g/kg PO</span></div>
+    <div class="info-row"><span class="info-label">Dialyse</span><span class="info-value">Possible (dabigatran dialysable, ~85% en 4h)</span></div>
+    <div class="info-row"><span class="info-label">Si idarucizumab indisponible</span><span class="info-value">CCP 50 UI/kg ou FEIBA® 30-50 UI/kg</span></div>
+  </div>
+
+  <div class="info-block">
+    <div class="info-block-title">HNF / HBPM / Fondaparinux — Antagonisation</div>
+    <div class="info-row"><span class="info-label">HNF — Protamine</span><span class="info-value">1 000 UI protamine / 1 000 UI HNF (IV lente 10 min, max 5 000 UI)</span></div>
+    <div class="info-row"><span class="info-label">HBPM — Protamine</span><span class="info-value">1 000 UI / 1 000 UI HBPM (≤8h) — neutralise IIa, partielle pour anti-Xa</span></div>
+    <div class="info-row"><span class="info-label">HBPM &gt;8h depuis dernière injection</span><span class="info-value">Demi-dose (500 UI / 1 000 UI HBPM)</span></div>
+    <div class="info-row"><span class="info-label">Fondaparinux</span><span class="info-value">PAS d'antidote. Pas de protamine. CCP/FEIBA 30-50 UI/kg si hémorragie grave</span></div>
+    <div class="alert-red alert-block" style="margin-top:8px;"><span class="alert-icon">⚠</span><div>Protamine = risque allergique (notamment chez diabétique sous protamine-insuline, allergie au poisson). Tester par 1 mL test si terrain à risque.</div></div>
+  </div>
+
+  <div class="info-block">
+    <div class="info-block-title">AAP — Antagonisation</div>
+    <div class="info-row"><span class="info-label">Aspirine / clopidogrel / prasugrel / ticagrelor</span><span class="info-value">Pas d'antidote spécifique</span></div>
+    <div class="info-row"><span class="info-label">Hémorragie grave — option</span><span class="info-value">Transfusion plaquettaire 0,5-0,7 ×10¹¹/10 kg (efficacité débattue)</span></div>
+    <div class="info-row"><span class="info-label">Acide tranexamique</span><span class="info-value">15-30 mg/kg IV (1g) — recommandé</span></div>
+    <div class="info-row"><span class="info-label">Chirurgie urgente sous bithérapie</span><span class="info-value">DESMOPRESSINE 0,3 µg/kg IV (en 30 min) à discuter</span></div>
+    <div class="info-row"><span class="info-label">Ticagrelor — particularité</span><span class="info-value">Réversibilité partielle. Bentracimab (antidote) en développement, non commercialisé</span></div>
+  </div>
+</div>
+
+<!-- TIH -->
+<div class="section" id="section-tih">
+  <div class="sec-title">Thrombopénie induite par l'héparine (TIH)</div>
+  <div class="sec-sub">Diagnostic & gestion péri-procédurale (RFE 2026 + référentiel GIHP/SFTH)</div>
+
+  <div class="info-block">
+    <div class="info-block-title">Score 4T — Probabilité pré-test</div>
+    <div class="table-wrap">
+      <table class="data-table">
+        <tr><th>Critère</th><th>2 points</th><th>1 point</th><th>0 point</th></tr>
+        <tr><td><strong>T</strong>hrombopénie</td><td>Chute &gt;50% &amp; nadir ≥20 G/L</td><td>Chute 30-50% ou nadir 10-19 G/L</td><td>Chute &lt;30% ou nadir &lt;10 G/L</td></tr>
+        <tr><td><strong>T</strong>iming (J5-J10)</td><td>J5-J10 net OU &lt;1j si exposition &lt;30j</td><td>Compatible mais imprécis OU &gt;J10</td><td>≤J4 sans exposition récente</td></tr>
+        <tr><td><strong>T</strong>hrombose</td><td>Nouvelle thrombose, nécrose cutanée, RAI post-bolus</td><td>Thrombose progressive ou récidivante, érythème cutané, suspicion non prouvée</td><td>Aucune</td></tr>
+        <tr><td>au<strong>T</strong>re cause</td><td>Aucune autre cause</td><td>Autre cause possible</td><td>Autre cause certaine</td></tr>
+      </table>
+    </div>
+    <div class="info-row" style="margin-top:8px;"><span class="info-label">Score ≤3</span><span class="info-value" style="color:var(--green)">Faible probabilité (VPN &gt;99%)</span></div>
+    <div class="info-row"><span class="info-label">Score 4-5</span><span class="info-value" style="color:var(--orange)">Probabilité intermédiaire</span></div>
+    <div class="info-row"><span class="info-label">Score ≥6</span><span class="info-value" style="color:var(--red)">Forte probabilité</span></div>
+  </div>
+
+  <div class="info-block">
+    <div class="info-block-title">Conduite si TIH suspectée (4T ≥4)</div>
+    <div class="result-detail-row"><span class="dot-accent dot-red">●</span><span><strong>Arrêt IMMÉDIAT</strong> de toute héparine (HNF, HBPM, héparine catheter lock incl.)</span></div>
+    <div class="result-detail-row"><span class="dot-accent">●</span><span>Dosage Ac anti-PF4/héparine (ELISA) ± test fonctionnel (SRA, HIPA) — ne pas attendre les résultats</span></div>
+    <div class="result-detail-row"><span class="dot-accent">●</span><span>Doppler veineux 4 membres systématique</span></div>
+    <div class="result-detail-row"><span class="dot-accent">●</span><span>Substitution par anticoagulant non héparinique à dose curative</span></div>
+    <div class="result-detail-row"><span class="dot-accent dot-red">●</span><span>NE PAS donner d'AVK seul à la phase aiguë (risque de gangrène veineuse — déficit transitoire en PC/PS)</span></div>
+    <div class="result-detail-row"><span class="dot-accent dot-red">●</span><span>NE PAS transfuser de plaquettes (sauf saignement actif)</span></div>
+  </div>
+
+  <div class="info-block">
+    <div class="info-block-title">Anticoagulants non hépariniques (TIH confirmée)</div>
+    <div class="table-wrap">
+      <table class="data-table">
+        <tr><th>Molécule</th><th>Posologie</th><th>Surveillance</th><th>Particularités</th></tr>
+        <tr><td><strong>Argatroban</strong> (Arganova®)</td><td>0,5-2 µg/kg/min IVSE (réduire 0,5 si IH)</td><td>TCA 1,5-3× témoin</td><td>1ère intention ICU. Demi-vie 50 min. Métabolisme hépatique (à utiliser si IRC)</td></tr>
+        <tr><td><strong>Danaparoïde</strong> (Orgaran®)</td><td>Bolus 2 250 UI puis 400 UI/h × 4h, 300 UI/h × 4h, 200 UI/h après</td><td>Anti-Xa danaparoïde 0,5-0,8 UI/mL</td><td>Demi-vie longue 24h → CI péri-procédural. Réactivité croisée 5-10%</td></tr>
+        <tr><td><strong>Fondaparinux</strong> (Arixtra®)</td><td>5/7,5/10 mg ×1/j SC (poids)</td><td>Anti-Xa fonda spécifique</td><td>Off-label TIH. Pas réactivité croisée. CI si DFG &lt;30</td></tr>
+        <tr><td><strong>Bivalirudine</strong> (Angiox®)</td><td>0,15-0,2 mg/kg/h IVSE</td><td>TCA, ACT</td><td>CEC, hémodialyse. Demi-vie 25 min</td></tr>
+      </table>
+    </div>
+    <div class="alert-orange alert-block" style="margin-top:8px;"><span class="alert-icon">⚠</span><div>Argatroban = molécule de référence en réanimation (demi-vie courte, métabolisme hépatique). Adapter aux contextes (IRC, IH, CEC).</div></div>
+  </div>
+
+  <div class="info-block">
+    <div class="info-block-title">Procédure invasive sous TIH (RFE 2026)</div>
+    <div class="result-detail-row"><span class="dot-accent dot-red">●</span><span><strong>CONTACT obligatoire avec centre d'hémostase spécialisée</strong> avant toute procédure non différable.</span></div>
+    <div class="result-detail-row"><span class="dot-accent">●</span><span>Risque thrombotique majeur dans le 1er mois post-diagnostic. Anticoagulation non héparinique curative ≥1 mois (3-6 mois si ETEV).</span></div>
+    <div class="result-detail-row"><span class="dot-accent dot-red">●</span><span><strong>Héparines CONTRE-INDIQUÉES</strong> en post-procédure quel que soit le délai du diagnostic.</span></div>
+    <div class="result-detail-row"><span class="dot-accent">●</span><span>Relais des AOD/AVK : argatroban IVSE (hospitalisation), danaparoïde CI car demi-vie longue.</span></div>
+    <div class="result-detail-row"><span class="dot-accent">●</span><span>CEC + TIH &lt;3 mois : antiplaquettaire IV (tirofiban / cangrélor) + HNF OU bivalirudine / argatroban.</span></div>
+  </div>
+
+  <div class="info-block">
+    <div class="info-block-title">Relais vers AVK / AOD à distance (≥1 mois)</div>
+    <div class="result-detail-row"><span class="dot-accent">●</span><span>AVK : initier QUE lorsque plaquettes &gt;150 G/L (≥2 mesures stables). Chevauchement avec anticoagulant non héparinique jusqu'à 2 INR ≥2 à 24h.</span></div>
+    <div class="result-detail-row"><span class="dot-accent">●</span><span>AOD : possible directement après arrêt argatroban (3h après) ou danaparoïde (24h après). Plus simple en pratique.</span></div>
+  </div>
+</div>
+
+<!-- URGENCES -->
+<div class="section" id="section-urg">
+  <div class="sec-title">Urgences hémorragiques sous anticoagulant</div>
+  <div class="sec-sub">SFMU/SFAR/SFTH/GIHP 2024 — Anticoagulant management in Emergency settings</div>
+
+  <div class="info-block">
+    <div class="info-block-title">Algorithme général — hémorragie sous anticoagulant</div>
+    <div class="result-detail-row"><span class="dot-accent dot-red">●</span><span><strong>Évaluer la gravité</strong> : critère hémodynamique, organe, taille hématome, hémorragie intracrânienne</span></div>
+    <div class="result-detail-row"><span class="dot-accent">●</span><span><strong>Mesures générales</strong> : compression, geste d'hémostase locale (chirurgie, embolisation, endoscopie)</span></div>
+    <div class="result-detail-row"><span class="dot-accent">●</span><span><strong>Bilan</strong> : NFS, plaquettes, TP/TCA/INR, fibrinogène, créatinine, dosage spécifique selon molécule (anti-Xa AOD, anti-Xa HBPM, TT dabigatran)</span></div>
+    <div class="result-detail-row"><span class="dot-accent">●</span><span><strong>Acide tranexamique (Exacyl®)</strong> : 1 g IV bolus puis 1 g/8h selon contexte</span></div>
+    <div class="result-detail-row"><span class="dot-accent">●</span><span><strong>Antagonisation spécifique</strong> selon la molécule (cf onglet Antagonisation)</span></div>
+    <div class="result-detail-row"><span class="dot-accent">●</span><span><strong>Optimisation</strong> : T° 36-37°C, pH &gt;7,2, Ca²⁺ &gt;0,9 mmol/L, Hb &gt;7-8 g/dL, plaquettes &gt;50 G/L (&gt;100 si HIC ou ALR)</span></div>
+  </div>
+
+  <div class="info-block">
+    <div class="info-block-title">Hémorragie intracrânienne sous AOD</div>
+    <div class="result-detail-row"><span class="dot-accent dot-red">●</span><span><strong>Dabigatran</strong> : Idarucizumab (Praxbind®) 5 g IV en 1ère intention</span></div>
+    <div class="result-detail-row"><span class="dot-accent dot-red">●</span><span><strong>AOD anti-Xa</strong> (apixaban, rivaroxaban) : CCP 25-50 UI/kg (andexanet non disponible)</span></div>
+    <div class="result-detail-row"><span class="dot-accent">●</span><span>Acide tranexamique 1 g IV (puis 1 g sur 8h)</span></div>
+    <div class="result-detail-row"><span class="dot-accent">●</span><span>Contrôle TA &lt;140 mmHg systolique. Avis neurochirurgical urgent.</span></div>
+  </div>
+
+  <div class="info-block">
+    <div class="info-block-title">Chirurgie / procédure non programmée non différable</div>
+    <div class="result-detail-row"><span class="dot-accent">●</span><span><strong>AVK</strong> : si INR &gt;1,5 → CCP 25 UI/kg + Vit K 5-10 mg PO/IV. Délai 30 min.</span></div>
+    <div class="result-detail-row"><span class="dot-accent">●</span><span><strong>AOD anti-Xa</strong> : dosage spécifique. &lt;30 ng/mL = pas d'antagonisation. ≥30 ng/mL ou non disponible : CCP 25-50 UI/kg si fort risque H.</span></div>
+    <div class="result-detail-row"><span class="dot-accent">●</span><span><strong>Dabigatran</strong> : idarucizumab 5 g IV avant geste à fort risque H (ou TT dilué normal)</span></div>
+    <div class="result-detail-row"><span class="dot-accent">●</span><span><strong>HBPM</strong> : protamine si dernière injection &lt;8h (1000 UI/1000 UI), demi-dose si 8-12h</span></div>
+    <div class="result-detail-row"><span class="dot-accent">●</span><span><strong>HNF IVSE</strong> : arrêt + protamine si TCA &gt;1,2× témoin (1000 UI/1000 UI HNF des 2-3h précédentes)</span></div>
+    <div class="result-detail-row"><span class="dot-accent">●</span><span><strong>Fondaparinux</strong> : pas d'antidote, CCP/FEIBA 30-50 UI/kg si geste vital</span></div>
+  </div>
+
+  <div class="info-block">
+    <div class="info-block-title">Reprise post-saignement / post-antagonisation</div>
+    <div class="result-detail-row"><span class="dot-accent">●</span><span>Idéalement après évaluation collégiale du rapport bénéfice/risque</span></div>
+    <div class="result-detail-row"><span class="dot-accent">●</span><span>HBPM préventive 24-48h après contrôle du saignement (si pas de geste à risque)</span></div>
+    <div class="result-detail-row"><span class="dot-accent">●</span><span>Reprise curative : 48-72h après hémostase chirurgicale obtenue (cf onglet reprise postop)</span></div>
+    <div class="result-detail-row"><span class="dot-accent">●</span><span>HIC + FA : reprise AOD entre J7 et J14 selon volume hématome (essais ELAN, OPTIMAS)</span></div>
+  </div>
+</div>
+
+<!-- IRC & POIDS -->
+<div class="section" id="section-irc">
+  <div class="sec-title">Insuffisance rénale chronique & Poids extrêmes</div>
+  <div class="sec-sub">RFE 2026 — Q10 & Q11 : adaptations spécifiques</div>
+
+  <div class="info-block">
+    <div class="info-block-title">Stades d'IRC (CKD-EPI) — pour gestion des anticoagulants</div>
+    <div class="info-row"><span class="info-label">IRC modérée (stade 3)</span><span class="info-value">DFG 30 – 49 ml/min/1,73m²</span></div>
+    <div class="info-row"><span class="info-label">IRC sévère (stade 4)</span><span class="info-value">DFG 15 – 29 ml/min/1,73m²</span></div>
+    <div class="info-row"><span class="info-label">IRC terminale (stade 5/5D)</span><span class="info-value">DFG &lt; 15 ml/min/1,73m² (dialysé ou non)</span></div>
+    <div class="alert-blue alert-block" style="margin-top:8px;"><span class="alert-icon">ℹ</span><div>Seuil RFE 2026 = 50 ml/min (et non 60 comme pour la définition SFNDT de l'IRC), correspondant au seuil d'ajustement posologique des AOD selon RCP.</div></div>
+  </div>
+
+  <div class="info-block">
+    <div class="info-block-title">AOD — Délai d'arrêt pré-procédural selon DFG (Tableau 6 RFE 2026)</div>
+    <div class="table-wrap">
+      <table class="data-table">
+        <tr><th>DFG</th><th>Apixaban / Rivaroxaban</th><th>Dabigatran</th></tr>
+        <tr><td>≥ 50</td><td>J-3 (J-5 si neurochir/neuroaxial)</td><td>J-3 (J-5 si neurochir/neuroaxial)</td></tr>
+        <tr><td>30–49</td><td><strong>J-3</strong></td><td><strong>J-5</strong></td></tr>
+        <tr><td>15–29</td><td><strong>J-5</strong> (avis expert)</td><td style="color:var(--red)">CI (non recommandé)</td></tr>
+        <tr><td>&lt; 15</td><td><strong>J-5</strong> (avis expert, hors AMM)</td><td style="color:var(--red)">CI</td></tr>
+      </table>
+    </div>
+    <div class="alert-orange alert-block" style="margin-top:8px;"><span class="alert-icon">⚠</span><div>Vérifier AVANT toute gestion péri-procédurale que la posologie de l'AOD est adaptée au DFG (sinon accumulation).</div></div>
+  </div>
+
+  <div class="info-block">
+    <div class="info-block-title">Posologies AOD dans la FA selon DFG (Tableau 5 RFE 2026)</div>
+    <div class="table-wrap">
+      <table class="data-table">
+        <tr><th>DFG</th><th>Apixaban</th><th>Rivaroxaban</th><th>Dabigatran</th></tr>
+        <tr><td>&gt; 50</td><td>5 mg ×2/j¹</td><td>20 mg ×1/j</td><td>150 mg ×2/j²</td></tr>
+        <tr><td>30-50</td><td>5 mg ×2/j¹</td><td>15 mg ×1/j</td><td>110 mg ×2/j</td></tr>
+        <tr><td>15-29</td><td>2,5 mg ×2/j³</td><td>15 mg ×1/j</td><td style="color:var(--red)">NR</td></tr>
+        <tr><td>&lt; 15</td><td>2,5 mg ×2/j⁴</td><td>15 mg ×1/j⁴</td><td style="color:var(--red)">NR</td></tr>
+      </table>
+    </div>
+    <div class="result-detail-row"><span class="dot-accent">●</span><span><strong>1.</strong> Apixaban 2,5 mg si ≥2 critères : âge &gt;80 ans, poids &lt;60 kg, créat &gt;133 µmol/L</span></div>
+    <div class="result-detail-row"><span class="dot-accent">●</span><span><strong>2.</strong> Dabigatran 110 mg si âge &gt;80 ans ou inhibiteur P-gp</span></div>
+    <div class="result-detail-row"><span class="dot-accent">●</span><span><strong>3.</strong> Apixaban 2,5 mg en IRC sévère : ANSM/ESC/KDIGO</span></div>
+    <div class="result-detail-row"><span class="dot-accent">●</span><span><strong>4.</strong> Hors AMM en France mais autorisé par FDA aux USA</span></div>
+  </div>
+
+  <div class="info-block">
+    <div class="info-block-title">⚡ Nouveauté 2026 : HBPM en IRC sévère/terminale (DFG &lt;30)</div>
+    <div class="alert-purple alert-block"><span class="alert-icon">★</span><div><strong>Rupture avec les recommandations antérieures :</strong> les HBPM (tinzaparine, énoxaparine) sont désormais possibles en IRC sévère en relais péri-procédural, à posologie adaptée.</div></div>
+    <div class="table-wrap">
+      <table class="data-table">
+        <tr><th>DFG</th><th>Option</th><th>Schéma préop</th></tr>
+        <tr><td rowspan="4">15-29</td><td><strong>Tinzaparine 175 UI/kg ×1/j</strong></td><td>J-3 soir, dernière inj J-2 soir (2 doses)</td></tr>
+        <tr><td><strong>Énoxaparine 100 UI/kg ×1/j</strong></td><td>J-3 soir, dernière inj J-2 soir (2 doses)</td></tr>
+        <tr><td>HNF calcique SC</td><td>333 UI/kg J-3 soir puis 250 UI/kg/12h, dernière inj J-1 matin</td></tr>
+        <tr><td>HNF IVSE (référence)</td><td>Débutée J-3 soir, arrêt H-6</td></tr>
+        <tr><td rowspan="3">&lt; 15</td><td><strong>Tinzaparine 175 UI/kg ×1/j</strong> (avis expert)</td><td>J-3 soir, dernière inj J-2 soir</td></tr>
+        <tr><td>HNF calcique SC</td><td>333 UI/kg J-3 soir puis 250 UI/kg/12h</td></tr>
+        <tr><td>HNF IVSE (recommandée)</td><td>Débutée J-3 soir, arrêt H-6</td></tr>
+      </table>
+    </div>
+    <div class="alert-orange alert-block" style="margin-top:8px;"><span class="alert-icon">⚠</span><div>Pas de surveillance biologique HBPM si ≤72h de traitement. Si durée &gt;72h : anti-Xa 4-6h après 3ème injection, objectif &lt;1,5 UI/ml.</div></div>
+  </div>
+
+  <div class="info-block">
+    <div class="info-block-title">Poids extrêmes — Q11 RFE 2026</div>
+    <div class="info-block-title" style="margin-top:12px;color:var(--accent2)">Poids ≥ 100 kg</div>
+    <div class="result-detail-row"><span class="dot-accent">●</span><span><strong>HBPM péri-procédural :</strong> doses <strong>capées à 100 kg</strong> pour la sécurité : <strong>énoxaparine 10 000 UI ×2/j</strong>, tinzaparine/daltéparine/nadroparine <strong>18 000 UI ×1/j</strong>.</span></div>
+    <div class="result-detail-row"><span class="dot-accent">●</span><span><strong>HBPM thromboprophylaxie IMC ≥40 / poids ≥100 kg :</strong> énoxaparine 4000 UI ×2/j ou 6000 UI ×1/j (6000×2 réservé ≥150 kg), daltéparine 5000 UI ×2/j, tinzaparine 50 UI/kg (poids réel).</span></div>
+    <div class="result-detail-row"><span class="dot-accent">●</span><span><strong>HNF :</strong> pas de bolus péri-procédural. Posologie initiale inférieure à 18 UI/kg/h — schéma d'experts (voir onglet Prescription).</span></div>
+    <div class="result-detail-row"><span class="dot-accent">●</span><span><strong>AOD :</strong> sans précaution jusqu'à 120 kg ou IMC &lt;40. Au-delà, avec précaution mais sans restriction.</span></div>
+    <div class="result-detail-row"><span class="dot-accent">●</span><span><strong>AVK :</strong> posologie ajustée à l'INR — pas de modification.</span></div>
+    <div class="info-block-title" style="margin-top:12px;color:var(--accent2)">Poids &lt; 50 kg</div>
+    <div class="result-detail-row"><span class="dot-accent">●</span><span>HBPM/HNF à dose adaptée au poids. HNF IVSE à privilégier si risque H postop persistant (demi-vie courte).</span></div>
+    <div class="result-detail-row"><span class="dot-accent">●</span><span>AOD et AVK selon posologie habituelle, sans modification spécifique.</span></div>
+    <div class="result-detail-row"><span class="dot-accent dot-orange">●</span><span>Risque hémorragique accru (fragilité, dénutrition) — vigilance.</span></div>
+  </div>
+
+  <div class="info-block">
+    <div class="info-block-title">Table 10 — HNF IVSE curative péri-procédurale selon poids (avis expert)</div>
+    <div class="table-wrap">
+      <table class="data-table">
+        <tr><th>Poids (kg)</th><th>UI/h</th><th>UI/jour</th><th>Vitesse IVSE (25000 UI / 50 ml)</th></tr>
+        <tr><td>&lt; 50</td><td>700</td><td>16 800</td><td>1,3 ml/h</td></tr>
+        <tr><td>50-75</td><td>1 000</td><td>24 000</td><td>1,9 ml/h</td></tr>
+        <tr><td>75-100</td><td>1 250</td><td>30 000</td><td>2,4 ml/h</td></tr>
+        <tr><td>100-150</td><td>1 500</td><td>36 000</td><td>2,9 ml/h</td></tr>
+        <tr><td>&gt; 150</td><td>1 750</td><td>42 000</td><td>3,4 ml/h</td></tr>
+      </table>
+    </div>
+    <div class="alert-orange alert-block" style="margin-top:8px;"><span class="alert-icon">⚠</span><div>PAS de bolus péri-procédural. 1ère mesure anti-Xa à H6 du début de perfusion. Adaptation selon protocole local.</div></div>
+  </div>
+</div>
+
+<!-- CAS COMPLEXES -->
+<div class="section" id="section-complex">
+  <div class="sec-title">Situations complexes</div>
+  <div class="sec-sub">Discussion multidisciplinaire recommandée</div>
+  <div class="complex-card" onclick="toggleComplex(this)">
+    <div class="complex-title">SAPL thrombotique <span class="chev" style="float:right;">▾</span></div>
+    <div class="complex-sub" style="display:none;margin-top:10px;">
+      <div class="result-detail-row"><span class="dot-accent dot-red">●</span><span>Haut risque de thrombose péri-procédurale (risque de syndrome catastrophique).</span></div>
+      <div class="result-detail-row"><span class="dot-accent">●</span><span>AVK = traitement de 1er choix. AOD possibles après 1er épisode veineux.</span></div>
+      <div class="result-detail-row"><span class="dot-accent">●</span><span>Relais péri-procédural NON systématique — évaluation multidisciplinaire avec médecin référent SAPL.</span></div>
+      <div class="result-detail-row"><span class="dot-accent">●</span><span>Évaluer profil clinique et biologique (triple positivité = haut risque).</span></div>
+    </div>
+  </div>
+  <div class="complex-card" onclick="toggleComplex(this)">
+    <div class="complex-title">HTP-TEC <span class="chev" style="float:right;">▾</span></div>
+    <div class="complex-sub" style="display:none;margin-top:10px;">
+      <div class="result-detail-row"><span class="dot-accent dot-red">●</span><span>Complication rare de l'EP aiguë (1-2% après EP). Récidive d'EP = préoccupation majeure.</span></div>
+      <div class="result-detail-row"><span class="dot-accent">●</span><span>AVK = référence, AOD de plus en plus utilisés.</span></div>
+      <div class="result-detail-row"><span class="dot-accent">●</span><span>Relais péri-procédural fréquent → discussion multidisciplinaire avec référent clinique obligatoire.</span></div>
+    </div>
+  </div>
+  <div class="complex-card" onclick="toggleComplex(this)">
+    <div class="complex-title">Thrombophilie constitutionnelle majeure <span class="chev" style="float:right;">▾</span></div>
+    <div class="complex-sub" style="display:none;margin-top:10px;">
+      <div class="result-detail-row"><span class="dot-accent">●</span><span>Déficit AT, déficit PC/PS, FV Leiden homozygote, prothrombine homozygote, ou combinaison.</span></div>
+      <div class="result-detail-row"><span class="dot-accent">●</span><span>Histoire clinique, génotypage, histoire familiale (réactualisation GEHT/SFTH 2022).</span></div>
+      <div class="result-detail-row"><span class="dot-accent">●</span><span>Relais péri-procédural à discuter au cas par cas avec centre spécialisé pour patients à très haut risque.</span></div>
+      <div class="result-detail-row"><span class="dot-accent dot-orange">●</span><span>Déficit PC ou PS connu : relais par héparine curative en association à la reprise des AVK (prévention nécrose cutanée).</span></div>
+    </div>
+  </div>
+  <div class="complex-card" onclick="toggleComplex(this)">
+    <div class="complex-title">MTEV &lt; 1 mois sous AOD (Q7.8 RFE 2026) <span class="chev" style="float:right;">▾</span></div>
+    <div class="complex-sub" style="display:none;margin-top:10px;">
+      <div class="result-detail-row"><span class="dot-accent dot-red">●</span><span>Patient programmé pour procédure à risque H élevé + traité par AOD pour EP/TVP proximale &lt; 1 mois.</span></div>
+      <div class="result-detail-row"><span class="dot-accent">●</span><span>Stratégie personnalisée de façon MULTIDISCIPLINAIRE.</span></div>
+      <div class="result-detail-row"><span class="dot-accent">●</span><span>Discuter : report de la procédure, mise en place pré-procédurale d'un filtre cave optionnel (R7.11).</span></div>
+    </div>
+  </div>
+  <div class="complex-card" onclick="toggleComplex(this)">
+    <div class="complex-title">AVC ischémique péri-procédural <span class="chev" style="float:right;">▾</span></div>
+    <div class="complex-sub" style="display:none;margin-top:10px;">
+      <div class="result-detail-row"><span class="dot-accent">●</span><span><strong>AVC mineur/modéré</strong> : reprise précoce AOD dès J2 (données ELAN — 2023).</span></div>
+      <div class="result-detail-row"><span class="dot-accent">●</span><span><strong>AVC + FA</strong> : reprise anticoagulant oral dans les 4 jours selon OPTIMAS/TIMING.</span></div>
+      <div class="result-detail-row"><span class="dot-accent">●</span><span>Patients sous AVK : reprise dans les 4 jours par extrapolation.</span></div>
+    </div>
+  </div>
+  <div class="complex-card" onclick="toggleComplex(this)">
+    <div class="complex-title">LVAD (assistance circulatoire) <span class="chev" style="float:right;">▾</span></div>
+    <div class="complex-sub" style="display:none;margin-top:10px;">
+      <div class="result-detail-row"><span class="dot-accent">●</span><span>Discussion multidisciplinaire avec équipe référente LVAD OBLIGATOIRE.</span></div>
+      <div class="result-detail-row"><span class="dot-accent">●</span><span>Gestion péri-procédurale individualisée selon type de dispositif et centre.</span></div>
+    </div>
+  </div>
+  <div class="complex-card" onclick="toggleComplex(this)">
+    <div class="complex-title">FA + coronaropathie (stent, bithérapie récente) <span class="chev" style="float:right;">▾</span></div>
+    <div class="complex-sub" style="display:none;margin-top:10px;">
+      <div class="result-detail-row"><span class="dot-accent">●</span><span>Anticoagulant + AAP = haut risque thrombotique. Discussion avec cardiologue référent.</span></div>
+      <div class="result-detail-row"><span class="dot-accent">●</span><span>Au-delà de 12 mois post-SCA sans bithérapie : gestion comme FA isolée.</span></div>
+    </div>
+  </div>
+  <div class="complex-card" onclick="toggleComplex(this)">
+    <div class="complex-title">Cancer actif sous anticoagulant <span class="chev" style="float:right;">▾</span></div>
+    <div class="complex-sub" style="display:none;margin-top:10px;">
+      <div class="result-detail-row"><span class="dot-accent">●</span><span>Cancer actif = risque thrombotique, hémorragique et de mortalité augmentés.</span></div>
+      <div class="result-detail-row"><span class="dot-accent">●</span><span>MAIS : cancer actif n'est PAS une indication à faire un relais péri-procédural.</span></div>
+      <div class="result-detail-row"><span class="dot-accent">●</span><span>Syndrome paranéoplasique thrombogène significatif → approche individualisée multidisciplinaire.</span></div>
+    </div>
+  </div>
+</div>
+
+<script id="data-script">
+// ============== DONNÉES MÉDICALES — INSÉRÉES PAR PARTIES ==============
+// =============== FICHES MOLÉCULES — RFE 2026 ===============
+const FICHES = {
+  apixaban:{dci:'Apixaban',brand:'Eliquis® — AOD anti-Xa',
+    pharm:[
+      ['Classe','AOD — Inhibiteur direct facteur Xa'],
+      ['Pic activité','3-4 h'],
+      ['Demi-vie','12-15 h'],
+      ['Élimination rénale','25-30% — Non dialysable'],
+      ['Métabolisme','CYP3A4 + P-gp'],
+      ['AMM','FA, TVP/EP, prévention MTEV']
+    ],
+    doses:[
+      ['FA — standard','5 mg × 2/j PO'],
+      ['FA — dose réduite (≥2 critères)','2,5 mg × 2/j (âge ≥80 / poids ≤60 kg / créat ≥133 µmol/L)'],
+      ['FA + IRC sévère (DFG 15-29)','2,5 mg × 2/j'],
+      ['FA + IRC terminale (DFG <15)','2,5 mg × 2/j (hors AMM, FDA US)'],
+      ['TVP/EP phase aiguë','10 mg × 2/j × 7j puis 5 mg × 2/j'],
+      ['Prévention récidive MTEV','2,5 mg × 2/j après ≥6 mois'],
+      ['Prévention MTEV PTH','2,5 mg × 2/j × 32-38 j'],
+      ['Prévention MTEV PTG','2,5 mg × 2/j × 10-14 j']
+    ],
+    arret:[
+      ['Risque H FAIBLE','Sauter prise du soir veille + prise du matin de la procédure'],
+      ['Risque H ÉLEVÉ DFG ≥50','Dernière prise J-3'],
+      ['Risque H ÉLEVÉ DFG 30-49','Dernière prise J-3'],
+      ['Risque H ÉLEVÉ DFG 15-29','Dernière prise J-5 (avis expert)'],
+      ['Risque H ÉLEVÉ DFG <15','Dernière prise J-5 (avis expert, hors AMM)'],
+      ['Risque H TRÈS ÉLEVÉ','Dernière prise J-5'],
+      ['Relais préop','NON systématique'],
+      ['Reprise risque H faible','≥6h après le geste'],
+      ['Reprise risque H élevé','48-72h postop (RFE 2026)']
+    ],
+    surveillance:[
+      ['Routine','Pas de dosage'],
+      ['Urgence','Anti-Xa apixaban spécifique (ng/mL)'],
+      ['Seuil sécurité','<50 ng/mL standard / <30 ng/mL si neuroaxial']
+    ],
+    antidote:'Andexanet alfa (NON disponible France). À défaut : CCP 25-50 UI/kg ou FEIBA® 30-50 UI/kg.',tag:'aod'},
+
+  rivaroxaban:{dci:'Rivaroxaban',brand:'Xarelto® — AOD anti-Xa',
+    pharm:[
+      ['Classe','AOD — Inhibiteur direct facteur Xa'],
+      ['Pic activité','2-4 h'],
+      ['Demi-vie','9-13 h'],
+      ['Élimination rénale','33% — Non dialysable'],
+      ['Métabolisme','CYP3A4 + P-gp']
+    ],
+    doses:[
+      ['FA — standard','20 mg × 1/j PO (repas du soir)'],
+      ['FA + DFG 30-49','15 mg × 1/j'],
+      ['FA + DFG 15-29','15 mg × 1/j'],
+      ['FA + DFG <15','15 mg × 1/j (hors AMM, FDA US)'],
+      ['TVP/EP phase aiguë','15 mg × 2/j × 3 sem puis 20 mg × 1/j'],
+      ['Prévention récidive','10 mg × 1/j après ≥6 mois'],
+      ['Prévention MTEV PTH','10 mg × 1/j × 5 sem'],
+      ['Prévention MTEV PTG','10 mg × 1/j × 2 sem']
+    ],
+    arret:[
+      ['Risque H FAIBLE','Sauter prise du soir veille + matin'],
+      ['Risque H ÉLEVÉ DFG ≥50','Dernière prise J-3'],
+      ['Risque H ÉLEVÉ DFG 30-49','Dernière prise J-3'],
+      ['Risque H ÉLEVÉ DFG 15-29','Dernière prise J-5 (avis expert)'],
+      ['Risque H ÉLEVÉ DFG <15','Dernière prise J-5'],
+      ['Risque H TRÈS ÉLEVÉ','Dernière prise J-5'],
+      ['Reprise risque H élevé','48-72h postop']
+    ],
+    surveillance:[
+      ['Urgence','Anti-Xa rivaroxaban spécifique'],
+      ['Seuil','<50 ng/mL / <30 si neuroaxial']
+    ],
+    antidote:'Andexanet alfa (NON disponible France). À défaut : CCP 25-50 UI/kg ou FEIBA®.',tag:'aod'},
+
+  dabigatran:{dci:'Dabigatran',brand:'Pradaxa® — AOD anti-IIa',
+    pharm:[
+      ['Classe','AOD — Inhibiteur direct thrombine (IIa)'],
+      ['Pic activité','2 h'],
+      ['Demi-vie','14-17 h'],
+      ['Élimination rénale','>85% — Dialysable'],
+      ['CI','DFG <30 ml/min']
+    ],
+    doses:[
+      ['FA — standard','150 mg × 2/j'],
+      ['FA + DFG 30-50 OU âge ≥80 OU vérapamil','110 mg × 2/j'],
+      ['FA + DFG <30','Non recommandé'],
+      ['TVP/EP','150 mg × 2/j (110 si critère réduction)'],
+      ['Prévention MTEV PTH','110 mg H4 puis 220 mg ×1/j × 28-35j'],
+      ['Prévention MTEV PTG','Idem × 10j']
+    ],
+    arret:[
+      ['Risque H FAIBLE','Sauter prise du soir veille + matin'],
+      ['Risque H ÉLEVÉ DFG ≥50','Dernière prise J-3'],
+      ['Risque H ÉLEVÉ DFG 30-49','Dernière prise J-5'],
+      ['Risque H ÉLEVÉ DFG <30','Non recommandé'],
+      ['Risque H TRÈS ÉLEVÉ','Dernière prise J-5']
+    ],
+    surveillance:[
+      ['Routine','Pas de dosage'],
+      ['Urgence','Temps de thrombine dilué (TTd) en ng/mL'],
+      ['TT normal','= absence de dabigatran circulant']
+    ],
+    antidote:'Idarucizumab (Praxbind®) 5 g IV (2×2,5g). Dialyse possible. Charbon actif si <6h post-prise.',tag:'aod'},
+
+  warfarine:{dci:'Warfarine',brand:'Coumadine® — AVK',
+    pharm:[
+      ['Classe','AVK — Coumarine demi-vie longue 35-45h'],
+      ['Délai équilibre','5 jours'],
+      ['INR cible standard','2-3'],
+      ['INR cible valve méca','2,5-3,5 (mitrale 3-4,5)']
+    ],
+    doses:[
+      ['Initiation','5 mg × 1/j au soir, sans dose de charge'],
+      ['Ajustement','Paliers de 2 mg selon INR']
+    ],
+    arret:[
+      ['Risque H FAIBLE','Poursuivre + INR dans la semaine'],
+      ['Risque H ÉLEVÉ — INR ≤1,5','Dernière prise J-6'],
+      ['Risque H TRÈS ÉLEVÉ — INR ≤1,2','Dernière prise J-6'],
+      ['Si INR > seuil J-1','Vit K 2-5 mg PO + INR J0 matin'],
+      ['Reprise postop','Dans les 24h, posologie habituelle, sans dose de charge']
+    ],
+    surveillance:[['Référence','TP/INR']],
+    antidote:'CCP 25 UI/kg IV + Vit K 5-10 mg PO/IV. INR à 30 min puis H6.',tag:'avk'},
+
+  fluindione:{dci:'Fluindione',brand:'Previscan® — AVK',
+    pharm:[['Classe','AVK — Indanedione demi-vie 31h'],['Statut','EN VOIE DE RETRAIT du marché'],['INR cible','2-3']],
+    doses:[['Initiation','20 mg × 1/j au soir'],['Ajustement','Paliers 5 mg']],
+    arret:[
+      ['Risque H FAIBLE','Poursuivre + INR dans la semaine'],
+      ['Risque H ÉLEVÉ — INR ≤1,5','Dernière prise J-5'],
+      ['Risque H TRÈS ÉLEVÉ — INR ≤1,2','Dernière prise J-5'],
+      ['Reprise postop','Dans les 24h']
+    ],
+    surveillance:[['INR','Identique warfarine']],
+    antidote:'CCP 25 UI/kg + Vit K 5-10 mg.',tag:'avk'},
+
+  acenocoumarol:{dci:'Acénocoumarol',brand:'Sintrom® — AVK',
+    pharm:[['Classe','AVK — Coumarine demi-vie courte 8-11h'],['INR cible','2-3'],['Variabilité','importante']],
+    doses:[['Initiation','4 mg × 1/j au soir'],['Ajustement','Paliers 1 mg']],
+    arret:[
+      ['Risque H FAIBLE','Poursuivre + INR dans la semaine'],
+      ['Risque H ÉLEVÉ — INR ≤1,5','Dernière prise J-4'],
+      ['Risque H TRÈS ÉLEVÉ — INR ≤1,2','Dernière prise J-4'],
+      ['Reprise postop','Dans les 24h']
+    ],
+    surveillance:[['INR','Identique warfarine']],
+    antidote:'CCP 25 UI/kg + Vit K 5-10 mg.',tag:'avk'},
+
+  enoxaparine:{dci:'Énoxaparine',brand:'Lovenox® — HBPM',
+    pharm:[['Classe','HBPM — ratio anti-Xa/IIa 3,6'],['Élimination','Rénale (++++)'],['Demi-vie','3-6 h SC']],
+    doses:[
+      ['Curatif standard','100 UI/kg × 2/j SC'],
+      ['Curatif IRC sévère DFG 15-29','100 UI/kg × 1/j (nouveauté RFE 2026)'],
+      ['Préventif standard','4 000 UI × 1/j SC'],
+      ['Préventif IMC ≥40 / poids ≥100 kg','4 000 UI ×2/j ou 6 000 UI ×1/j'],
+      ['Préventif IRC 15-29','2 000 UI × 1/j'],
+      ['Curatif poids ≥100 kg péri-procédural','10 000 UI × 2/j (capée)']
+    ],
+    arret:[
+      ['Curatif — avant geste','24h avant'],
+      ['Préventif — avant geste','12h avant'],
+      ['Relais préop','J-3 soir → dernière inj J-1 matin (schéma 2/j)'],
+      ['ALR neuraxiale curative','24h avant ponction'],
+      ['ALR neuraxiale préventive','12h avant ponction']
+    ],
+    surveillance:[
+      ['Routine ≤72h','Pas d\'anti-Xa'],
+      ['>72h ou IRC','Anti-Xa 4-6h après 3ème inj, objectif <1,5 UI/mL']
+    ],
+    antidote:'Protamine : 1 000 UI / 1 000 UI HBPM IV lente <8h. Demi-dose si 8-12h.',tag:'hbpm'},
+
+  tinzaparine:{dci:'Tinzaparine',brand:'Innohep® — HBPM',
+    pharm:[['Classe','HBPM — ratio anti-Xa/IIa 1,5 (proche HNF)'],['Élimination','Rénale modérée'],['Particularité','Pas d\'accumulation en IRC sévère/terminale (études)']],
+    doses:[
+      ['Curatif tous DFG','175 UI/kg × 1/j SC'],
+      ['Curatif poids ≥100 kg péri-procédural','18 000 UI × 1/j (capée)'],
+      ['Préventif standard','4 500 UI × 1/j SC'],
+      ['Préventif obésité ≥100 kg','50 UI/kg × 1/j']
+    ],
+    arret:[
+      ['Curatif — avant geste','24h avant'],
+      ['Préventif — avant geste','12h avant'],
+      ['Relais préop','J-3 soir → dernière inj J-2 soir (schéma 1/j)'],
+      ['Relais préop IRC sévère/terminale','J-3 soir et J-2 soir UNIQUEMENT (2 doses, rien la veille)']
+    ],
+    surveillance:[
+      ['≤72h','Pas d\'anti-Xa'],
+      ['>72h','Anti-Xa 4-6h après 3ème inj, objectif <1,5 UI/mL'],
+      ['Poids <50 kg','Risque accru d\'accumulation']
+    ],
+    antidote:'Protamine (meilleure efficacité que pour énoxaparine).',tag:'hbpm'},
+
+  dalteparine:{dci:'Daltéparine',brand:'Fragmin® — HBPM',
+    pharm:[['Classe','HBPM — ratio 2,5'],['Élimination','Rénale']],
+    doses:[
+      ['Curatif','100 UI/kg × 2/j SC'],
+      ['Curatif poids ≥100 kg péri-procédural','18 000 UI × 1/j'],
+      ['Préventif','5 000 UI × 1/j SC'],
+      ['Préventif poids ≥100 kg','5 000 UI × 2/j']
+    ],
+    arret:[['Curatif','24h avant'],['Préventif','12h avant']],
+    surveillance:[['Anti-Xa','Si >72h ou IRC sévère']],
+    antidote:'Protamine (antagonisme partiel).',tag:'hbpm'},
+
+  nadroparine:{dci:'Nadroparine',brand:'Fraxiparine® — HBPM',
+    pharm:[['Classe','HBPM — ratio 3,2'],['Élimination','Rénale (++)']],
+    doses:[
+      ['Curatif','171 UI/kg × 1/j SC'],
+      ['Curatif poids ≥100 kg','18 000 UI × 1/j']
+    ],
+    arret:[['Curatif','24h avant'],['Préventif','12h avant']],
+    surveillance:[['Anti-Xa','Si >72h']],
+    antidote:'Protamine (antagonisme partiel).',tag:'hbpm'},
+
+  hnf:{dci:'HNF',brand:'Calciparine® / IVSE',
+    pharm:[
+      ['Classe','Héparine — action via antithrombine'],
+      ['Demi-vie','2h IV / 4h SC'],
+      ['Avantage','Non modifiée par IRC, antagonisme rapide']
+    ],
+    doses:[
+      ['IVSE curatif standard','Bolus 60 UI/kg + 500 UI/kg/24h'],
+      ['IVSE péri-procédural ≤50 kg','700 UI/h'],
+      ['IVSE péri-procédural 50-75 kg','1 000 UI/h'],
+      ['IVSE péri-procédural 75-100 kg','1 250 UI/h'],
+      ['IVSE péri-procédural 100-150 kg','1 500 UI/h'],
+      ['IVSE péri-procédural >150 kg','1 750 UI/h'],
+      ['SC curatif relais préop (RFE 2026)','333 UI/kg J-3 soir, puis 250 UI/kg/12h, dernière dose J-1 matin'],
+      ['SC préventif (Calciparine®)','5 000 UI × 2-3/j']
+    ],
+    arret:[
+      ['HNF IVSE curative','Arrêt 6h avant'],
+      ['HNF SC curative','Dernière inj J-1 matin (24h avant)'],
+      ['HNF SC préventive — geste standard','4-6h avant'],
+      ['HNF SC préventive — neuroaxial','12h avant ponction']
+    ],
+    surveillance:[
+      ['TCA IVSE','1,5-3× témoin H4 de chaque changement'],
+      ['Anti-Xa HNF','0,3-0,7 UI/mL si sd inflammatoire'],
+      ['Plaquettes','2×/sem × 21j']
+    ],
+    antidote:'Protamine 1 000 UI / 1 000 UI HNF — IV lente 10 min, max 5 000 UI.',tag:'hnf'},
+
+  fondaparinux:{dci:'Fondaparinux',brand:'Arixtra®',
+    pharm:[
+      ['Classe','Pentasaccharide anti-Xa exclusif'],
+      ['Demi-vie','17 h'],
+      ['Élimination','Rénale — CI DFG <30'],
+      ['Intérêt','Pas réactivité croisée TIH'],
+      ['Péri-procédural','NON recommandé pour relais (demi-vie longue)']
+    ],
+    doses:[
+      ['Préventif','2,5 mg × 1/j SC'],
+      ['Curatif <50 kg','5 mg × 1/j SC'],
+      ['Curatif 50-100 kg','7,5 mg × 1/j SC'],
+      ['Curatif >100 kg','10 mg × 1/j SC (MTEV uniquement)']
+    ],
+    arret:[['Curatif','J-4'],['Préventif','36-48h avant']],
+    surveillance:[['Anti-Xa fonda spécifique','Cas particuliers']],
+    antidote:'PAS d\'antidote. CCP/FEIBA 30-50 UI/kg si hémorragie grave.',tag:'hnf'},
+
+  argatroban:{dci:'Argatroban',brand:'Arganova® — Anticoagulant alternatif',
+    pharm:[
+      ['Classe','Inhibiteur direct thrombine (IIa) IV'],
+      ['Demi-vie','50 min'],
+      ['Élimination','Hépatique (intéressant en IRC)'],
+      ['Indication','TIH (1ère intention en réanimation)']
+    ],
+    doses:[
+      ['IVSE TIH','0,5 — 2 µg/kg/min'],
+      ['IVSE si insuffisance hépatique','0,5 µg/kg/min initial']
+    ],
+    arret:[
+      ['Avant geste invasif','Arrêt 4h avant si fonction hépatique normale'],
+      ['Reprise postop','dès hémostase obtenue (demi-vie courte)']
+    ],
+    surveillance:[
+      ['TCA cible','1,5 — 3× témoin (réanimation)'],
+      ['Mesure','H2 de l\'initiation puis après chaque adaptation']
+    ],
+    antidote:'Pas d\'antidote spécifique. Arrêt → décroissance rapide (demi-vie 50 min). Dialyse partielle (35%).',tag:'autre'},
+
+  danaparoide:{dci:'Danaparoïde',brand:'Orgaran® — Anticoagulant alternatif',
+    pharm:[
+      ['Classe','Mélange héparanes/dermatane/chondroïtine sulfates — anti-Xa'],
+      ['Demi-vie','24 h'],
+      ['Élimination','Rénale'],
+      ['Réactivité croisée TIH','5-10%'],
+      ['Indication','TIH si argatroban indisponible']
+    ],
+    doses:[
+      ['Curatif TIH (poids 60-75 kg)','Bolus 2 250 UI puis 400 UI/h × 4h, 300 UI/h × 4h, 200 UI/h après'],
+      ['Adaptation poids <60 kg','Bolus 1 500 UI'],
+      ['Adaptation poids >75 kg','Bolus 3 000-3 750 UI'],
+      ['Préventif','750 UI × 2 ou 3/j SC']
+    ],
+    arret:[
+      ['Avant geste invasif','CONTRE-INDIQUÉ pour relais péri-procédural (demi-vie 24h)'],
+      ['Délai estimé','5 demi-vies = ~5 jours']
+    ],
+    surveillance:[
+      ['Anti-Xa danaparoïde spécifique','0,5 — 0,8 UI/mL (curatif)'],
+      ['Mesure','H4-H6 puis quotidien']
+    ],
+    antidote:'PAS d\'antidote. Pas de protamine. Demi-vie longue → délais de récupération longs.',tag:'autre'},
+
+  aspirine:{dci:'Aspirine',brand:'Kardégic® / Aspégic® — AAP',
+    pharm:[
+      ['Classe','Inhibiteur irréversible COX-1'],
+      ['Demi-vie biologique','Durée de vie plaquettaire (7-10j)'],
+      ['Restauration','Génération de nouvelles plaquettes']
+    ],
+    doses:[
+      ['Prévention primaire','75-100 mg/j PO'],
+      ['Prévention secondaire (AVC, SCA, AOMI, post-stent)','75-160 mg/j PO']
+    ],
+    arret:[
+      ['Prévention primaire — risque H faible','Poursuite acceptable'],
+      ['Prévention primaire — risque H élevé','Arrêt 3 jours avant'],
+      ['Prévention secondaire — risque H faible','Poursuite recommandée'],
+      ['Prévention secondaire — risque H élevé','Discussion collégiale (poursuite préférée si possible)'],
+      ['Prévention secondaire — risque H très élevé (neurochir, neuroaxial, prostatectomie)','Arrêt 3 jours avant'],
+      ['Reprise','24h après l\'hémostase']
+    ],
+    surveillance:[['Routine','Pas de dosage'],['Hémorragie','VerifyNow ARU si dispo']],
+    antidote:'Pas d\'antidote. Hémorragie : TXA 15 mg/kg + transfusion plaquettaire à discuter (efficacité débattue).',tag:'aap'},
+
+  clopidogrel:{dci:'Clopidogrel',brand:'Plavix® — AAP',
+    pharm:[
+      ['Classe','Inhibiteur irréversible P2Y12 (prodrogue, métabolite actif)'],
+      ['Pic activité','J3-J7'],
+      ['Demi-vie biologique','Durée de vie plaquettaire'],
+      ['Variabilité','Génotype CYP2C19 (10-20% non-répondeurs)']
+    ],
+    doses:[
+      ['Standard','75 mg × 1/j PO'],
+      ['Dose de charge SCA','300-600 mg PO']
+    ],
+    arret:[
+      ['Risque H faible','Poursuite acceptable selon contexte'],
+      ['Risque H élevé','Arrêt 5 jours avant'],
+      ['Stent récent','Concertation cardiologue OBLIGATOIRE — différer si possible'],
+      ['Reprise','24h après l\'hémostase, ± dose de charge selon le cardiologue']
+    ],
+    surveillance:[['VerifyNow PRU','PRU >208 = bonne inhibition'],['Génotype CYP2C19','Cas particulier']],
+    antidote:'Pas d\'antidote. Transfusion plaquettaire si hémorragie grave (efficacité partielle).',tag:'aap'},
+
+  prasugrel:{dci:'Prasugrel',brand:'Efient® — AAP',
+    pharm:[
+      ['Classe','Inhibiteur irréversible P2Y12 (prodrogue)'],
+      ['Pic activité','30 min — 4h'],
+      ['Demi-vie biologique','Durée de vie plaquettaire'],
+      ['Plus puissant que clopidogrel','SCA + angioplastie']
+    ],
+    doses:[
+      ['Standard','10 mg × 1/j PO'],
+      ['Dose réduite','5 mg si poids <60 kg ou âge ≥75 ans'],
+      ['Dose de charge','60 mg']
+    ],
+    arret:[
+      ['Risque H élevé','Arrêt 7 jours avant'],
+      ['Stent récent','Concertation cardiologue OBLIGATOIRE'],
+      ['CI','ATCD AVC/AIT, ≥75 ans avec poids <60 kg']
+    ],
+    surveillance:[['VerifyNow','PRU si dispo']],
+    antidote:'Pas d\'antidote. Transfusion plaquettaire à discuter.',tag:'aap'},
+
+  ticagrelor:{dci:'Ticagrelor',brand:'Brilique® — AAP',
+    pharm:[
+      ['Classe','Inhibiteur réversible P2Y12 (forme active)'],
+      ['Pic activité','30 min — 2h'],
+      ['Demi-vie','7-9 h'],
+      ['Réversibilité','Partielle (effet plaquettaire prolongé malgré demi-vie courte)']
+    ],
+    doses:[
+      ['Standard SCA','90 mg × 2/j PO × 12 mois puis 60 mg ×2/j'],
+      ['Dose de charge','180 mg PO']
+    ],
+    arret:[
+      ['Risque H faible','Poursuite acceptable'],
+      ['Risque H élevé','Arrêt 5 jours avant'],
+      ['Stent récent','Concertation cardiologue OBLIGATOIRE'],
+      ['Reprise','24h après hémostase']
+    ],
+    surveillance:[['VerifyNow PRU','PRU si dispo']],
+    antidote:'Pas d\'antidote commercialisé. Bentracimab en développement. Transfusion plaquettaire (efficacité limitée car Tica = inhibiteur réversible — peut affecter aussi les plaquettes transfusées).',tag:'aap'}
+};
+
+// ============== CHIRURGIES PAR SPÉCIALITÉ — RFE 2026 ==============
+const CHIR_DATA = [
+  {nom:'Anesthésie locorégionale (ALR)',items:{
+    low:['Blocs périphériques superficiels (axillaire, fémoral, sciatique poplité, érecteurs...)'],
+    hi:['Blocs périphériques profonds (paravertébral, infraclaviculaire, plexus lombaire postérieur...)'],
+    veryhi:['Rachianesthésie, péridurale, péri-rachianesthésie combinée, ponction lombaire']
+  },note:'Reprise post-procédurale : pas d\'AC curative tant que cathéter péridural en place. Délai ≥24h après retrait.'},
+
+  {nom:'Radiologie interventionnelle',items:{
+    low:['Drainages d\'abcès superficiels','Biopsies superficielles (thyroïde, sein, ganglion, parties molles)','Pose/échange cathéter tunnelisé/CIP','Phlébographie diagnostique','Pose/retrait filtre cave','Infiltration articulaire périphérique','Infiltration rachidienne articulaire postérieure','Angioplastie simple FAV hémodialyse'],
+    hi:['Biopsie hépatique percutanée','Biopsie rénale percutanée','Biopsie pulmonaire/pleurale TDM','Biopsie osseuse profonde (rachis, bassin)','Drainage abcès profond','Néphrostomie percutanée','Drainage biliaire percutané','Embolisation artérielle thérapeutique','Embolisation splénique','TIPS, procédures portales','Ablations tumorales (RFA, MWA, cryo)','Thrombolyse/thrombectomie endovasculaire','Vertébro/kyphoplastie'],
+    veryhi:['Infiltration rachidienne épidurale (INR ≤1,2 / AOD J-5)']
+  }},
+
+  {nom:'Rhumatologie — Gestes percutanés',items:{
+    low:['Ponction-infiltration articulaire postérieure','Infiltration branche médiale rameau postérieur'],
+    hi:['Ponction-infiltration coxo-fémorale','Trituration articulaire','Infiltration canalaire à l\'aveugle','Injection IM profonde (toxine botulique glutéale)']
+  }},
+
+  {nom:'Cardiologie interventionnelle',items:{
+    low:['Fermeture auricule gauche (si indication anticoagulant-intolérance)'],
+    hi:['Implantation PM/DAI endocavitaire','Ablation endocavitaire flutter/FA','Procédures coronaires (angioplastie, stent)','TAVI','Clips mitraux/tricuspidiens, valve percutanée']
+  },note:'Ablation flutter/FA : poursuite AC selon ESC. TAVI : interrompre AC 48h avant et reprendre le jour même.'},
+
+  {nom:'Chirurgie thoracique & cardio-vasculaire',items:{
+    low:['Endoveineux superficiel/profond','Amputations mineures','Embolisations'],
+    hi:['Toute chirurgie thoracique (incl. drain pleural)','Toute chirurgie cardiaque sous CEC','Pose PM/DAI épicardique','Reprise scarpa','Chirurgie veineuse/artérielle ouverte','Endovasculaire AAA','Angioplastie périphérique','Abord d\'hémodialyse']
+  }},
+
+  {nom:'Chirurgie orale',items:{
+    low:['Détartrage, débridement','Anesthésie locale','Avulsion simple','Avulsions multiples 1 quadrant ou 2 quadrants 1 côté','Implants simples 1 quadrant','Élévation sinus voie crestale','Incision-drainage tuméfaction','Biopsie'],
+    hi:['Avulsions >2 quadrants','Avulsion dent incluse','Implants multiples plusieurs quadrants','Élévation sinus voie latérale avec lambeau','Greffes osseuses','Exérèse kystes/tumeurs bénignes','Lambeau d\'assainissement','Gingivectomie','Lithiase salivaire']
+  },note:'Mesures préventives : TXA, détartrage avant geste, hémostase chirurgicale conventionnelle.'},
+
+  {nom:'Chirurgie ORL',items:{
+    low:['Implant cochléaire (si AC à maintenir)'],
+    hi:['Otologique (microchir)','Naso-sinusienne','Cervicale (thyroïde, parathyroïde)','Parotidectomie','Laryngectomie','Sommeil (UPPP, base langue, TORS)','Amygdalectomie','Adénoïdectomie','Cancérologique avec lambeau libre']
+  },note:'Très haut risque : reprise retardée 72h ou anticoagulant courte durée antagonisable (chir cancéro avec lambeau, angiofibromes).'},
+
+  {nom:'Endoscopie digestive',items:{
+    low:['Coloscopie/gastroscopie diagnostiques ± biopsies','Prothèses biliaires/pancréatiques','Échoendoscopie diagnostique','Entéroscopie sans polypectomie','Stent œsophage/colon'],
+    hi:['Polypectomie/mucosectomie/dissection sous-muqueuse','CPRE avec sphinctérotomie','Ampullectomie','Échoendoscopie avec biopsie','Échoendoscopie thérapeutique','Dilatation sténose','Traitement varices','Gastrostomie percutanée','Radiofréquence œsophagienne','APC','Entéroscopie spiralée','Nécrosectomie endoscopique','POEM','Gastroplastie endoscopique']
+  },note:'Toute coloscopie = potentiellement hémorragique. Geste H élevé sous aspirine OK (sauf ampullectomie).'},
+
+  {nom:'Chirurgie viscérale',items:{
+    low:[],
+    hi:['Chirurgie colorectale bénigne et maligne','Œso-gastrique bénigne et maligne','Hépatectomie, pancréatectomie','Cholécystectomie','Transplantation hépatique/pancréatique','Bariatrique (sleeve, bypass...)','Cure hernie','Cure éventration','Éviscération']
+  },note:'Pariétale : différer reprise AC curative >48h (haut risque) ou >72h (autres). Transplant pancréatique : HNF IVSE 72h.'},
+
+  {nom:'Colo-proctologie',items:{
+    low:[],
+    hi:['Chirurgie hémorroïdaire (toutes techniques)','Résection cutanéo-muqueuse extensive','Tumeur bas rectum','Drainage suppuration complexe (>releveurs)','Verneuil étendu']
+  },note:'Reprise AC curative à 48-72h NON systématique. Protocole local. HBPM préventive ou curative 15-20j possible.'},
+
+  {nom:'Gynécologie',items:{
+    low:['Hystéroscopie diagnostique, polype, synéchie, cloison','Destruction endomètre','Ablation stérilet','Ponction superficielle','Drainage abcès superficiel','Salpingectomie cœlio trocarts 3-5 mm','Biopsie col, endomètre, vulve, sein','Incontinence agents comblants','Sénologie tumorectomie sous local','CIP'],
+    hi:['Voie vaginale (hystérectomie, prolapsus, TOT/TVT, conisation)','Cœlio exploratrice','Cœlio (hystérectomie, kystectomie, endométriose, annexectomie)','Laparotomie','Mastectomie partielle avec curages/RMI/lipomodelage']
+  }},
+
+  {nom:'Urologie',items:{
+    low:['Sondage urétral','Instillations endovésicales','Injections intra-caverneuses','Changement cystostomie/néphrostomie','Pose/changement sonde JJ','Ablation sonde JJ','Urétrocystoscopie','Drainage collection superficielle'],
+    hi:['Abdominale/rétropéritonéale (incl. transplantation rénale)','Voie vaginale','Voie périnéale (urètre, pénectomie, sphincter, implant pénien)','Scrotale/inguinale (incl. vasectomie)','Néphrostomie percutanée','NLPC','Urétéroscopie','Lithotritie extracorporelle','Drainage collection profonde','Biopsie prostatique','Biopsie rénale','RTUV/RTUP','Énucléation prostatique, photovaporisation','Neuromodulation racines sacrées','Toxine intradétrusorienne']
+  },note:'Pas de reprise 48-72h si hématurie persistante, NLPC ponctions multiples, saignement non contrôlé.'},
+
+  {nom:'Chirurgie plastique / reconstructrice',items:{
+    low:['Chirurgie dermatologique (résection-suture sans greffe ni lambeau)'],
+    hi:['Plastique reconstructive face/sein/silhouette','Greffe peau','Lambeaux']
+  },note:'Reprise par HBPM curatives, AC oraux différés.'},
+
+  {nom:'Orthopédie',items:{
+    low:['Tumeur : biopsie percutanée','Biopsie ostéo-médullaire','Ponction/infiltration hanche','Épaule arthroscopie diag','Décompression sous-acromiale','Hanche arthroscopie diag','Genou arthroscopie diag, méniscectomie simple','Cheville arthroscopie diag','Main, canaux carpiens, kystes digitaux'],
+    hi:['Tumeur ciel ouvert, résection','Toute chirurgie rachidienne (arthrodèse, libération, halo crânien)','Toute chirurgie hanche/genou','Épaule : coiffe, stabilisation, synovectomie','Hanche arthro : capsulotomie, ostéo/cartilagineuse','Genou : ligamentoplastie, microfractures','Cheville : ligamentoplastie','Main : Dupuytren, transposition ulnaire, greffes osseuses']
+  },note:'Main AVK : INR ≤2. Rachis : reprise J3-J7 individualisée.'},
+
+  {nom:'Neurochirurgie',items:{
+    low:[],
+    hi:['Chirurgie rachidienne SANS ouverture durale (INR ≤1,5 / AOD J-3)'],
+    veryhi:['Toute chirurgie crânienne (tumeur, schwannome, méningiome, DVP, SEEG, changement boîtier)','Chirurgie rachidienne AVEC ouverture durale']
+  },note:'Aucune procédure neurochirurgicale programmée sous AC curative. Risque très élevé : AVK INR ≤1,2 / AOD J-5. Reprise vers J10 (intracrânien) / J3-J7 (rachis).'}
+];
+
+// ============== HELPERS ==============
+function info(t){return '<div class="alert-blue alert-block"><span class="alert-icon">ℹ</span><div>'+t+'</div></div>';}
+function warn(t){return '<div class="alert-orange alert-block"><span class="alert-icon">⚠</span><div>'+t+'</div></div>';}
+function danger(t){return '<div class="alert-red alert-block"><span class="alert-icon">⊗</span><div>'+t+'</div></div>';}
+function ok(t){return '<div class="alert-green alert-block"><span class="alert-icon">✓</span><div>'+t+'</div></div>';}
+
+function dfgLabel(dfg){
+  return {'dfg-normal':'≥50','dfg-mod':'30-49','dfg-sev':'15-29','dfg-term':'<15'}[dfg]||'?';
+}
+function dfgFromVal(v){
+  if(v<15) return 'dfg-term';
+  if(v<30) return 'dfg-sev';
+  if(v<50) return 'dfg-mod';
+  return 'dfg-normal';
+}
+
+// ============== CALCUL DES DOSES HBPM POUR RELAIS ==============
+// Fonction centrale appelée par wizard et synthèse dynamique
+// indic + dfg + poids → schéma HBPM relais préop précis avec horaires
+function relaiHbpmDose(indic, dfg, poids){
+  // Retourne {schema, doseEnox, doseTinza, calendrier, alertes}
+  const W = poids||70;
+  const result = {schema:'', doseLines:[], calendrier:[], alertes:[]};
+
+  // Cas IRC terminale : tinzaparine seule
+  if(dfg==='dfg-term'){
+    const dt = Math.round(W*175);
+    result.schema = 'IRC terminale (DFG <15) — TINZAPARINE seule (avis expert)';
+    result.doseLines.push('<strong>Tinzaparine '+dt+' UI ×1/j SC</strong> (175 UI/kg, poids '+W+' kg)');
+    result.doseLines.push('Schéma à 2 injections seulement : J-3 soir et J-2 soir, RIEN J-1');
+    result.alertes.push('Énoxaparine non recommandée en IRC terminale. Alternative : HNF IVSE débutée J-3 soir, arrêt H-6.');
+    result.calendrier.push({j:'J-3', t:'1ère injection tinzaparine '+dt+' UI SC le SOIR'});
+    result.calendrier.push({j:'J-2', t:'2ème injection tinzaparine '+dt+' UI SC le SOIR (dernière dose)'});
+    result.calendrier.push({j:'J-1', t:'⛔ AUCUNE injection — INR si AVK, contrôle créat'});
+    return result;
+  }
+
+  // Cas IRC sévère DFG 15-29 : tinzaparine ou énoxaparine 1×/j (2 doses)
+  if(dfg==='dfg-sev'){
+    const de = Math.round(W*100);
+    const dt = Math.round(W*175);
+    result.schema = 'IRC sévère (DFG 15-29) — Schéma adapté RFE 2026 (2 doses uniquement)';
+    if(indic==='valve'){
+      result.alertes.push('Valve mécanique + IRC sévère : AVIS SPÉCIALISÉ recommandé. HNF IVSE possiblement préférable.');
+    }
+    result.doseLines.push('<strong>Option 1 — Tinzaparine '+dt+' UI ×1/j SC</strong> (175 UI/kg)');
+    result.doseLines.push('<strong>Option 2 — Énoxaparine '+de+' UI ×1/j SC</strong> (100 UI/kg, nouveauté RFE 2026)');
+    result.doseLines.push('Schéma : J-3 soir + J-2 soir uniquement (2 doses), RIEN J-1');
+    result.calendrier.push({j:'J-3', t:'1ère inj tinza '+dt+' UI OU énox '+de+' UI SC le SOIR'});
+    result.calendrier.push({j:'J-2', t:'2ème inj tinza '+dt+' UI OU énox '+de+' UI SC le SOIR (dernière dose)'});
+    result.calendrier.push({j:'J-1', t:'⛔ AUCUNE injection HBPM — Contrôle INR (AVK) et créat'});
+    result.alertes.push('Pas de surveillance anti-Xa si <72h. Si traitement >72h : objectif anti-Xa <1,5 UI/mL à H4-6 de la 3ème inj.');
+    return result;
+  }
+
+  // DFG ≥30 : schéma standard. Capping à 100 kg pour péri-procédural
+  const Wcap = Math.min(W, 100);
+  const isHeavyCap = W >= 100;
+
+  // Énoxaparine 100 UI/kg ×2/j (capée)
+  let doseEnox;
+  if(isHeavyCap){
+    doseEnox = '10 000 UI ×2/j SC (dose capée à 100 kg)';
+  } else {
+    doseEnox = Math.round(W*100)+' UI ×2/j SC (100 UI/kg)';
+  }
+
+  // Tinzaparine 175 UI/kg ×1/j (capée à 18000 UI)
+  let doseTinza;
+  if(isHeavyCap){
+    doseTinza = '18 000 UI ×1/j SC (dose capée à 100 kg)';
+  } else {
+    doseTinza = Math.round(W*175)+' UI ×1/j SC (175 UI/kg)';
+  }
+
+  // VALVE MÉCANIQUE → ÉNOXAPARINE 2×/J PRIORITAIRE (RFE 2026 R6.1)
+  if(indic==='valve'){
+    result.schema = 'Valve mécanique — RFE 2026 R6.1 : HBPM en 2 injections/j PRÉFÉRÉE (énoxaparine)';
+    result.doseLines.push('<strong>1ère intention — Énoxaparine '+doseEnox+'</strong>');
+    result.doseLines.push('Tinzaparine 1×/j possible mais 2 inj/j préférées par la RFE 2026 pour valves mécaniques');
+    result.doseLines.push('Schéma horaire : 1ère injection J-3 SOIR, dernière injection J-1 MATIN (matin = 12h avant geste, demi-dose discutée mais RFE 2026 dit dose curative)');
+    result.calendrier.push({j:'J-3', t:'1ère inj énoxaparine '+doseEnox.split(' SC')[0]+' SC le SOIR (~20h)'});
+    result.calendrier.push({j:'J-2', t:'Énoxaparine '+doseEnox.split(' SC')[0]+' SC matin (~8h) ET soir (~20h)'});
+    result.calendrier.push({j:'J-1', t:'Énoxaparine '+doseEnox.split(' SC')[0]+' SC le MATIN (~8h) — DERNIÈRE DOSE. Pas d\'injection le soir.'});
+    result.alertes.push('Pas de contrôle anti-Xa systématique le matin de l\'intervention (R6.1).');
+    result.alertes.push('Programmer la procédure le matin si possible (R6.2) pour ne pas prolonger l\'arrêt.');
+    if(isHeavyCap) result.alertes.push('Poids ≥100 kg : dose capée à 10 000 UI ×2/j (présentation maximale, sécurité péri-procédurale RFE 2026).');
+    return result;
+  }
+
+  // FA + ATCD AVC (R5.3) ou MTEV <3 mois (R7.4) → HBPM curative (souvent énox 2/j ou tinza 1/j)
+  if(indic==='fa-avc' || indic==='mtev-lt3m'){
+    const titre = indic==='fa-avc' ? 'FA + ATCD AVC (R5.3)' : 'MTEV <3 mois (R7.4)';
+    result.schema = titre + ' — HBPM curative — schéma 2/j (énoxaparine) OU 1/j (tinzaparine)';
+    result.doseLines.push('<strong>Option 1 (recommandée si DFG normal) — Énoxaparine '+doseEnox+'</strong>');
+    result.doseLines.push('<strong>Option 2 — Tinzaparine '+doseTinza+'</strong>');
+    result.doseLines.push('Schéma horaire : 1ère inj J-3 SOIR, dernière inj au plus tard J-1 MATIN (R5.3/R7.4)');
+
+    if(indic==='fa-avc'){
+      result.calendrier.push({j:'J-3', t:'1ère inj énox '+doseEnox.split(' SC')[0]+' SC SOIR — OU tinza '+doseTinza.split(' SC')[0]+' SC SOIR'});
+      result.calendrier.push({j:'J-2', t:'Énox '+doseEnox.split(' SC')[0]+' MATIN + SOIR — OU tinza '+doseTinza.split(' SC')[0]+' SOIR'});
+      result.calendrier.push({j:'J-1', t:'Énox '+doseEnox.split(' SC')[0]+' MATIN (dernière) — OU PAS de tinza si schéma 1/j (déjà arrêtée)'});
+    } else {
+      result.calendrier.push({j:'J-3', t:'1ère inj énox '+doseEnox.split(' SC')[0]+' SC SOIR — OU tinza '+doseTinza.split(' SC')[0]+' SC SOIR'});
+      result.calendrier.push({j:'J-2', t:'Énox '+doseEnox.split(' SC')[0]+' MATIN + SOIR — OU tinza '+doseTinza.split(' SC')[0]+' SOIR'});
+      result.calendrier.push({j:'J-1', t:'Énox '+doseEnox.split(' SC')[0]+' MATIN (dernière) — OU PAS de tinza si schéma 1/j'});
+    }
+    result.alertes.push('Pas de contrôle anti-Xa systématique le matin de l\'intervention (R5.3/R7.4).');
+    if(isHeavyCap) result.alertes.push('Poids ≥100 kg : dose capée RFE 2026.');
+    if(indic==='mtev-lt3m') result.alertes.push('Si MTEV <1 mois : discuter filtre cave optionnel (R7.11).');
+    return result;
+  }
+
+  // Autres indications (FA isolée, MTEV ≥3 mois) → pas de relais en principe
+  result.schema = 'Pas de relais préop indiqué (FA isolée / MTEV ≥3 mois)';
+  return result;
+}
+
+// ============== RENDER SECTIONS ==============
+function showSection(id, btn) {
+  document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach(b=>b.classList.remove('active'));
+  document.getElementById('section-'+id).classList.add('active');
+  if(btn) btn.classList.add('active');
+  if(id==='preop') initPreopWizard();
+  if(id==='chir') renderChir();
+}
+
+// FICHES MOLÉCULES
+function showFiche(mol) {
+  const data = FICHES[mol]; if(!data) return;
+  document.getElementById('mol-list').style.display='none';
+  document.getElementById('mol-fiche').style.display='block';
+  document.getElementById('fiche-dci').textContent=data.dci;
+  document.getElementById('fiche-brand').textContent=data.brand;
+  const tabsEl=document.getElementById('fiche-tabs');
+  tabsEl.innerHTML='';
+  const tabs=[['pharm','Pharmacologie'],['doses','Posologies'],['arret','Arrêt / Reprise'],['surveillance','Surveillance']];
+  tabs.forEach((tab,i)=>{
+    const t=tab[0], l=tab[1];
+    if(!data[t]||!data[t].length) return;
+    const btn=document.createElement('button');
+    btn.className='ftab'+(i===0?' active':'');
+    btn.textContent=l;
+    btn.onclick=function(){
+      document.querySelectorAll('.ftab').forEach(b=>b.classList.remove('active'));
+      btn.classList.add('active');
+      renderFicheTab(mol,t);
+    };
+    tabsEl.appendChild(btn);
+  });
+  renderFicheTab(mol,'pharm');
+}
+function renderFicheTab(mol,tab) {
+  const data=FICHES[mol];
+  const c=document.getElementById('fiche-content');
+  const titles={pharm:'Propriétés pharmacologiques',doses:'Posologies — RFE 2026',arret:'Arrêt péri-procédural / Reprise',surveillance:'Surveillance biologique'};
+  let h='<div class="info-block"><div class="info-block-title">'+titles[tab]+'</div>';
+  data[tab].forEach(p=>{h+='<div class="info-row"><span class="info-label">'+p[0]+'</span><span class="info-value">'+p[1]+'</span></div>';});
+  h+='</div>';
+  if(tab==='pharm' && data.antidote) h+='<div class="alert-red alert-block"><span class="alert-icon">⊕</span><div><strong>Antagonisation :</strong> '+data.antidote+'</div></div>';
+  if(tab==='arret') h+='<div class="alert-blue alert-block"><span class="alert-icon">ℹ</span><div>Reprise postop RFE 2026 : AVK <24h / AOD 48-72h après geste à risque H élevé.</div></div>';
+  c.innerHTML=h;
+}
+function hideFiche(){
+  document.getElementById('mol-list').style.display='block';
+  document.getElementById('mol-fiche').style.display='none';
+}
+
+// ============== WIZARD PRÉOP ==============
+const PREOP_STEPS=[
+  {q:'Quel anticoagulant / antiagrégant ?',opts:[
+    {l:'AOD — Apixaban (Eliquis®)',v:'apixaban'},
+    {l:'AOD — Rivaroxaban (Xarelto®)',v:'rivaroxaban'},
+    {l:'AOD — Dabigatran (Pradaxa®)',v:'dabigatran'},
+    {l:'AVK — Warfarine (Coumadine®)',v:'warfarine'},
+    {l:'AVK — Fluindione (Previscan®)',v:'fluindione'},
+    {l:'AVK — Acénocoumarol (Sintrom®)',v:'acenocoumarol'},
+    {l:'AAP — Aspirine (Kardégic®)',v:'aspirine'},
+    {l:'AAP — Clopidogrel (Plavix®)',v:'clopidogrel'},
+    {l:'AAP — Prasugrel (Efient®)',v:'prasugrel'},
+    {l:'AAP — Ticagrelor (Brilique®)',v:'ticagrelor'}
+  ]},
+  {q:'Indication de l\'anticoagulation ?',opts:[
+    {l:'FA non valvulaire',v:'fa'},
+    {l:'FA avec ATCD AVC / AIT / embolie systémique',v:'fa-avc'},
+    {l:'Valve cardiaque mécanique',v:'valve'},
+    {l:'MTEV (EP/TVP proximale) < 3 mois',v:'mtev-lt3m'},
+    {l:'MTEV (EP/TVP proximale) ≥ 3 mois',v:'mtev-gt3m'},
+    {l:'Coronaropathie / stent (AAP)',v:'coronaire'},
+    {l:'Cas complexe (SAPL, HTP-TEC, TIH, thrombophilie majeure, LVAD)',v:'complex'}
+  ]},
+  {q:'Risque hémorragique de la procédure ?',opts:[
+    {l:'FAIBLE',v:'faible',d:'Saignements rares, faible intensité, aisément contrôlés'},
+    {l:'ÉLEVÉ',v:'eleve',d:'Toutes les autres procédures (chir digestive, ortho, uro, gynéco...)'},
+    {l:'TRÈS ÉLEVÉ',v:'tres-eleve',d:'Neurochir intracrânienne, procédure neuraxiale, infiltration épidurale'}
+  ]},
+  {q:'Fonction rénale (DFG estimé CKD-EPI) ?',opts:[
+    {l:'DFG ≥ 50 ml/min/1,73m²',v:'dfg-normal'},
+    {l:'DFG 30-49 (IRC modérée)',v:'dfg-mod'},
+    {l:'DFG 15-29 (IRC sévère)',v:'dfg-sev'},
+    {l:'DFG < 15 (IRC terminale)',v:'dfg-term'}
+  ]},
+  {q:'Poids du patient (pour calcul HBPM) ?',opts:[
+    {l:'< 50 kg',v:'p40'},
+    {l:'50 – 70 kg',v:'p60'},
+    {l:'70 – 90 kg',v:'p80'},
+    {l:'90 – 120 kg',v:'p100'},
+    {l:'> 120 kg',v:'p140'}
+  ]}
+];
+let pa=[], ps=0;
+function initPreopWizard(){
+  pa=[]; ps=0;
+  document.getElementById('preop-wizard').style.display='block';
+  document.getElementById('preop-result').innerHTML='';
+  renderPS();
+}
+function renderPS(){
+  const prog=document.getElementById('preop-progress');
+  prog.innerHTML=PREOP_STEPS.map((_,i)=>'<div class="wp-dot'+(i<ps?' done':'')+'"></div>').join('');
+  const step=PREOP_STEPS[ps];
+  let html='<div class="wizard-title">'+step.q+'</div><div class="wizard-opts">';
+  step.opts.forEach(o=>{
+    html+='<div class="wizard-opt" onclick="selectPO(this,\''+o.v+'\')">'+o.l;
+    if(o.d) html+='<small>'+o.d+'</small>';
+    html+='</div>';
+  });
+  html+='</div>';
+  document.getElementById('preop-steps').innerHTML=html;
+  let nav='';
+  if(ps>0) nav+='<button onclick="prevPS()">← Retour</button>';
+  nav+='<button class="next-btn" onclick="nextPS()">Suivant →</button>';
+  document.getElementById('preop-nav').innerHTML=nav;
+}
+function selectPO(el,v){
+  document.querySelectorAll('.wizard-opt').forEach(o=>o.classList.remove('selected'));
+  el.classList.add('selected');
+  pa[ps]=v;
+}
+function nextPS(){
+  if(pa[ps]===undefined){alert('Veuillez sélectionner une option');return;}
+  if(ps<PREOP_STEPS.length-1){ps++;renderPS();}
+  else{showPR();}
+}
+function prevPS(){if(ps>0){ps--;renderPS();}}
+
+function poidsFromCat(p){
+  return {p40:45, p60:60, p80:80, p100:105, p140:130}[p]||70;
+}
+
+// ============== COMPUTE PLAN ==============
+function computePlan(mol,indic,rh,dfg,poids){
+  const out={titre:'',delai:'',alerte:'',relais:'',calendrier:[],details:[],reprisePost:[],hbpmDoses:null};
+  const isAOD = ['apixaban','rivaroxaban','dabigatran'].includes(mol);
+  const isAVK = ['warfarine','fluindione','acenocoumarol'].includes(mol);
+  const isAAP = ['aspirine','clopidogrel','prasugrel','ticagrelor'].includes(mol);
+  const molLabel = {
+    apixaban:'Apixaban',rivaroxaban:'Rivaroxaban',dabigatran:'Dabigatran',
+    warfarine:'Warfarine',fluindione:'Fluindione',acenocoumarol:'Acénocoumarol',
+    aspirine:'Aspirine (Kardégic®)',clopidogrel:'Clopidogrel (Plavix®)',
+    prasugrel:'Prasugrel (Efient®)',ticagrelor:'Ticagrelor (Brilique®)'
+  }[mol];
+
+  // CAS COMPLEXE
+  if(indic==='complex'){
+    out.titre=molLabel+' — Situation complexe';
+    out.delai='Discussion multidisciplinaire obligatoire';
+    out.alerte='SAPL, HTP-TEC, TIH, thrombophilie majeure, LVAD : ne pas appliquer l\'algorithme standard. Contact centre référent / hémostase spécialisée.';
+    return out;
+  }
+
+  // ============ AAP ============
+  if(isAAP){
+    out.titre = molLabel+' — Risque hémorragique '+(rh==='faible'?'faible':rh==='eleve'?'élevé':'très élevé');
+    if(mol==='aspirine'){
+      if(rh==='faible'){
+        out.delai='Poursuite acceptable';
+        out.details.push('Aspirine compatible avec la majorité des gestes à risque H faible (incluant endoscopie digestive avec gestes thérapeutiques sauf ampullectomie).');
+        out.calendrier.push({j:'J-?',t:'Pas d\'arrêt — poursuite à la posologie habituelle'});
+      } else {
+        if(indic==='coronaire' && rh!=='tres-eleve'){
+          out.delai='Poursuite préférée (prévention secondaire)';
+          out.details.push('Prévention secondaire (post-SCA, stent, AOMI, AVC) : poursuite recommandée si possible (RFE GIHP)');
+          out.details.push('Discussion collégiale avec cardiologue si arrêt envisagé.');
+        } else if(rh==='tres-eleve'){
+          out.delai='Arrêt 3 jours avant';
+          out.details.push('Risque H très élevé (neurochir intracrânienne, neuroaxial, prostatectomie radicale) : arrêt 3 jours avant.');
+        } else {
+          out.delai='Discussion collégiale';
+          out.details.push('Prévention primaire = arrêt 3 jours avant si risque H élevé');
+          out.details.push('Prévention secondaire = poursuite préférée si possible');
+        }
+        out.calendrier.push({j:'J-3',t:'Dernière prise (si arrêt indiqué)'});
+        out.calendrier.push({j:'J0',t:'Procédure'});
+        out.calendrier.push({j:'J+1',t:'Reprise 24h après hémostase obtenue'});
+      }
+    } else if(mol==='clopidogrel' || mol==='ticagrelor'){
+      const stop = mol==='clopidogrel'?5:5;
+      out.delai='Arrêt '+stop+' jours avant';
+      out.details.push('Stent récent (<6 mois bare metal / <12 mois drug-eluting) : concertation cardiologue OBLIGATOIRE');
+      out.details.push('Poursuite acceptable si risque H faible et après concertation');
+      out.calendrier.push({j:'J-'+stop,t:'Dernière prise '+molLabel});
+      out.calendrier.push({j:'J0',t:'Procédure'});
+      out.calendrier.push({j:'J+1',t:'Reprise 24h après hémostase ± dose de charge selon cardiologue'});
+    } else if(mol==='prasugrel'){
+      out.delai='Arrêt 7 jours avant';
+      out.details.push('Prasugrel : effet plus puissant et plus prolongé → arrêt 7j');
+      out.details.push('Stent récent : concertation cardiologue OBLIGATOIRE');
+      out.calendrier.push({j:'J-7',t:'Dernière prise prasugrel'});
+      out.calendrier.push({j:'J0',t:'Procédure'});
+    }
+    out.reprisePost.push({titre:'Reprise AAP', txt:'24h après hémostase obtenue, à la posologie habituelle. Dose de charge à discuter avec cardiologue selon contexte (stent récent).'});
+    return out;
+  }
+
+  // ============ RISQUE H FAIBLE ============
+  if(rh==='faible'){
+    out.titre=molLabel+' — Procédure à risque hémorragique faible';
+    if(isAOD){
+      out.delai='Sauter la prise du soir veille ET du matin';
+      out.details.push('Quel que soit le schéma (1 matin, 1 soir, ou 2/j) — R2.2 RFE 2026');
+      out.details.push('Quel que soit le stade d\'IRC (R10.2)');
+      out.details.push('Aucun relais héparinique');
+      out.calendrier.push({j:'J-1',t:'Pas de prise du soir'});
+      out.calendrier.push({j:'J0',t:'Pas de prise du matin — procédure'});
+      out.calendrier.push({j:'J0',t:'Reprise AOD ≥6h après la fin du geste, à la posologie habituelle'});
+    } else if(isAVK){
+      out.delai='Poursuivre l\'AVK + INR dans la semaine précédant la procédure';
+      out.details.push('Vérifier absence de surdosage (R2.1 RFE 2026)');
+      out.calendrier.push({j:'J-7 à J-1',t:'Contrôle INR — vérifier absence de surdosage'});
+      out.calendrier.push({j:'J0',t:'Procédure sous AVK (INR thérapeutique)'});
+      out.calendrier.push({j:'J+0/+1',t:'AVK à l\'heure habituelle à la posologie habituelle'});
+    }
+    return out;
+  }
+
+  // ============ RISQUE H ÉLEVÉ OU TRÈS ÉLEVÉ ============
+  const isVeryHi = rh==='tres-eleve';
+
+  if(isAOD){
+    let derniere = '';
+    if(mol==='dabigatran'){
+      if(dfg==='dfg-normal') derniere = isVeryHi ? 'J-5' : 'J-3';
+      else if(dfg==='dfg-mod') derniere = 'J-5';
+      else { out.titre=molLabel+' — Contre-indiqué (DFG <30)'; out.delai='CONTRE-INDIQUÉ'; out.alerte='Dabigatran non recommandé si DFG <30. Switch vers autre anticoagulant à discuter.'; return out; }
+    } else {
+      if(dfg==='dfg-normal') derniere = isVeryHi ? 'J-5' : 'J-3';
+      else if(dfg==='dfg-mod') derniere = isVeryHi ? 'J-5' : 'J-3';
+      else if(dfg==='dfg-sev') derniere = 'J-5 (avis expert)';
+      else if(dfg==='dfg-term') derniere = 'J-5 (avis expert, hors AMM)';
+    }
+    out.titre=molLabel+' — Risque H '+(isVeryHi?'TRÈS ÉLEVÉ':'élevé')+' (DFG '+dfgLabel(dfg)+')';
+    out.delai='Dernière prise '+derniere+', sans relais héparinique';
+    out.details.push('RFE 2026 — R3.3 / R10.3 / R5.5');
+    out.details.push('Aucun dosage AOD de routine avant la procédure (R3.4)');
+    if(isVeryHi) out.details.push('Risque H très élevé : objectif concentration AOD < 30 ng/mL');
+
+    if(indic==='fa'||indic==='fa-avc'){
+      out.details.push('FA : pas de relais quel que soit le terrain (R5.5)');
+      if(indic==='fa-avc') out.details.push('ATCD AVC/AIT : différer la procédure ≥3 mois après AVC si possible (R5.1)');
+    } else if(indic==='valve'){
+      out.alerte='Valve mécanique + AOD : association NON recommandée (AOD CI en valve méca). Vérifier cohérence du traitement.';
+    } else if(indic==='mtev-lt3m'){
+      out.alerte='MTEV <3 mois sous AOD : si <1 mois → stratégie multidisciplinaire (R7.8). Sinon (1-3 mois), pas de relais (R7.9).';
+    } else if(indic==='mtev-gt3m'){
+      out.details.push('MTEV ≥3 mois : pas de relais héparinique (R7.9)');
+    }
+
+    const jStop = derniere.indexOf('J-5')>=0?5:3;
+    for(let i=jStop;i>=1;i--){
+      if(i===jStop) out.calendrier.push({j:'J-'+i,t:'Dernière prise d\'AOD'});
+      else out.calendrier.push({j:'J-'+i,t:'⛔ Pas d\'AOD, pas de relais, pas de dosage'});
+    }
+    out.calendrier.push({j:'J0',t:'Procédure'});
+
+    out.reprisePost.push({titre:'Reprise AOD postop',txt:'Entre 48h et 72h après la procédure, schéma habituel, SANS dose de charge (R4.5 — nouveauté RFE 2026)'});
+    out.reprisePost.push({titre:'Thromboprophylaxie postop',txt:'Dès le lendemain matin si indication — HBPM préventive ou HNF calcique 5000 UI ×2/j (adapter au DFG)'});
+    out.reprisePost.push({titre:'Si reprise AOD impossible',txt:'HBPM curative (préférée à HNF) 48-72h postop — R4.6'});
+
+  } else if(isAVK){
+    const stopMap = {warfarine:6, fluindione:5, acenocoumarol:4};
+    const jStop = stopMap[mol];
+    const inrCible = isVeryHi ? '1,2' : '1,5';
+    out.titre=molLabel+' — Risque H '+(isVeryHi?'TRÈS ÉLEVÉ':'élevé')+' (DFG '+dfgLabel(dfg)+')';
+    out.delai='Dernière prise J-'+jStop+', objectif INR ≤ '+inrCible+' à J-1';
+    out.details.push('RFE 2026 — R3.1 (warfarine J-6, fluindione J-5, acénocoumarol J-4)');
+    if(isVeryHi) out.details.push('Objectif INR ≤1,2 pour neurochir intracrânienne et procédures neuraxiales');
+    out.details.push('R3.2 : si INR > seuil à J-1 → Vit K 2-5 mg PO + INR J0 matin');
+
+    // Détermination relais + appel relaiHbpmDose si HBPM indiquée
+    let needHBPM = false;
+    if(indic==='fa'){
+      out.relais='PAS de relais héparinique pré-procédural (R5.2)';
+      out.details.push('FA sans ATCD AVC : pas de relais (essai BRIDGE, grade 1- fort)');
+    } else if(indic==='fa-avc'){
+      out.relais='Relais pré-procédural HBPM curative (R5.3)';
+      needHBPM = true;
+    } else if(indic==='valve'){
+      out.relais='Relais pré-procédural HBPM curative — 2 INJ/j PRÉFÉRÉE (R6.1)';
+      needHBPM = true;
+      out.details.push('Programmer la procédure le matin si possible (R6.2)');
+    } else if(indic==='mtev-lt3m'){
+      out.relais='Relais pré-procédural HBPM curative (R7.4)';
+      needHBPM = true;
+      out.details.push('Discuter filtre cave pré-procédural si MTEV <1 mois (R7.11)');
+    } else if(indic==='mtev-gt3m'){
+      out.relais='PAS de relais héparinique pré-procédural (R7.5)';
+      out.details.push('MTEV ≥3 mois : risque modéré — pas de relais');
+    }
+
+    // Génération doses HBPM précises
+    if(needHBPM){
+      out.hbpmDoses = relaiHbpmDose(indic, dfg, poids);
+    }
+
+    // CALENDRIER : J-5 / J-4 = rien si AVK (pas dans la fenêtre du relais)
+    // Schéma : Jstop = dernière AVK ; J-3 = 1ère HBPM si relais ; J-2 = HBPM ; J-1 = INR + dernière HBPM si relais ; J0 = procédure
+    for(let i=jStop;i>=1;i--){
+      if(i===jStop){
+        out.calendrier.push({j:'J-'+i,t:'⛑ Dernière prise AVK'});
+      } else if(i>3){
+        // J-5 et J-4 : RIEN DONNÉ (corrigé)
+        out.calendrier.push({j:'J-'+i,t:'⛔ Pas d\'AVK, pas de relais, pas d\'HBPM (R3.1 + RFE 2026 — relais HBPM débute à J-3)'});
+      } else if(i===3){
+        if(needHBPM){
+          if(dfg==='dfg-sev'||dfg==='dfg-term'){
+            out.calendrier.push({j:'J-3',t:'1ère injection HBPM (tinza ou énox 1×/j) le SOIR — schéma 2 doses uniquement (J-3 et J-2 soir)'});
+          } else if(indic==='valve'){
+            out.calendrier.push({j:'J-3',t:'1ère injection HBPM (énoxaparine PRÉFÉRÉE 2/j) le SOIR'});
+          } else {
+            out.calendrier.push({j:'J-3',t:'1ère injection HBPM curative le SOIR (énox 2/j ou tinza 1/j)'});
+          }
+        } else {
+          out.calendrier.push({j:'J-3',t:'⛔ Pas d\'AVK, pas de relais'});
+        }
+      } else if(i===2){
+        if(needHBPM){
+          if(dfg==='dfg-sev'||dfg==='dfg-term'){
+            out.calendrier.push({j:'J-2',t:'2ème injection HBPM le SOIR (DERNIÈRE DOSE — IRC sévère/terminale)'});
+          } else if(indic==='valve'){
+            out.calendrier.push({j:'J-2',t:'Énoxaparine MATIN + SOIR (schéma 2/j)'});
+          } else {
+            out.calendrier.push({j:'J-2',t:'Énox MATIN+SOIR — OU tinza SOIR (selon HBPM choisie)'});
+          }
+        } else {
+          out.calendrier.push({j:'J-2',t:'⛔ Pas d\'AVK, pas de relais'});
+        }
+      } else if(i===1){
+        let txt = 'INR — Vit K 2-5 mg PO si INR > '+inrCible;
+        if(needHBPM){
+          if(dfg==='dfg-sev'||dfg==='dfg-term'){
+            txt += '. ⛔ AUCUNE injection HBPM ce jour (déjà arrêtée la veille au soir).';
+          } else if(indic==='valve'){
+            txt += '. Énoxaparine SC le MATIN (~8h) = DERNIÈRE DOSE. Pas d\'injection le soir.';
+          } else {
+            txt += '. Si énox 2/j : MATIN = dernière dose. Si tinza 1/j : déjà arrêtée la veille au soir.';
+          }
+        }
+        out.calendrier.push({j:'J-1',t:txt});
+      }
+    }
+    out.calendrier.push({j:'J0',t:'⚕ Procédure (INR ≤ '+inrCible+', dernière HBPM ≥12h)'});
+
+    out.reprisePost.push({titre:'Reprise AVK',txt:'Dans les 24h postop à la posologie habituelle, SANS dose de charge (R4.1)'});
+    if(indic==='fa'||indic==='fa-avc'){
+      out.reprisePost.push({titre:'Post-op FA',txt:'Pas de relais postop, AVK seul (R5.4)'});
+    } else if(indic==='valve'){
+      out.reprisePost.push({titre:'Post-op valve',txt:'Valve aortique double ailettes + RS + pas d\'ATCD throm : pas de relais si AVK <24h. Sinon : relais HBPM 2/j 48-72h postop, arrêt au 1er INR ≥2 (R6.3/R6.4)'});
+    } else if(indic==='mtev-lt3m'){
+      out.reprisePost.push({titre:'Post-op MTEV <3 mois',txt:'Relais HBPM curative 48-72h postop, arrêt au 1er INR ≥2 (R7.6)'});
+    } else if(indic==='mtev-gt3m'){
+      out.reprisePost.push({titre:'Post-op MTEV ≥3 mois',txt:'Pas de relais si AVK repris dans les 24h (R7.7)'});
+    }
+    out.reprisePost.push({titre:'Règle du chevauchement',txt:'Héparines curatives arrêtées dès le 1er INR ≥ 2 (R4.3)'});
+    out.reprisePost.push({titre:'Si chevauchement non acceptable',txt:'PTH, rachis, éventration complexe : différer reprise AVK de quelques jours après reprise des héparines (R4.4)'});
+  }
+
+  if(dfg==='dfg-sev'||dfg==='dfg-term'){
+    out.details.push('IRC '+(dfg==='dfg-sev'?'sévère':'terminale')+' : adaptation HBPM ↓ doses + 2 doses uniquement (J-3 et J-2 soir, rien J-1).');
+  }
+
+  return out;
+}
+
+function showPR(){
+  const poids = poidsFromCat(pa[4]);
+  const plan = computePlan(pa[0], pa[1], pa[2], pa[3], poids);
+  let html = '<div class="result-card"><div class="result-header"><div class="result-header-title">'+plan.titre+'</div></div><div class="result-body">';
+  html += '<div class="result-delay">'+plan.delai+'</div><div class="result-delay-label">Conduite pré-procédurale SFAR/GIHP 2026 — Poids estimé '+poids+' kg</div>';
+  if(plan.alerte) html += '<div class="alert-red alert-block" style="margin-top:12px;"><span class="alert-icon">⚠</span><div>'+plan.alerte+'</div></div>';
+  if(plan.relais) html += '<div class="alert-orange alert-block"><span class="alert-icon">⚑</span><div><strong>Relais :</strong> '+plan.relais+'</div></div>';
+
+  if(plan.hbpmDoses){
+    html += '<div class="alert-purple alert-block"><span class="alert-icon">★</span><div><strong>'+plan.hbpmDoses.schema+'</strong></div></div>';
+    html += '<div class="info-block"><div class="info-block-title">Doses HBPM précises pour ce patient</div>';
+    plan.hbpmDoses.doseLines.forEach(d=>{
+      html += '<div class="result-detail-row"><span class="dot-accent">●</span><span>'+d+'</span></div>';
+    });
+    if(plan.hbpmDoses.alertes.length){
+      plan.hbpmDoses.alertes.forEach(a=>{
+        html += '<div class="alert-orange alert-block" style="margin-top:8px;"><span class="alert-icon">⚠</span><div>'+a+'</div></div>';
+      });
+    }
+    html += '</div>';
+  }
+
+  if(plan.details.length){
+    html += '<div class="section-block"><div class="section-block-title">Détails RFE 2026</div>';
+    plan.details.forEach(d=>{html+='<div class="result-detail-row"><span class="dot-accent">●</span><span>'+d+'</span></div>';});
+    html += '</div>';
+  }
+  if(plan.calendrier.length){
+    html += '<div class="section-block"><div class="section-block-title">Calendrier pratique</div>';
+    plan.calendrier.forEach(c=>{html+='<div class="cal-step"><span class="cal-day">'+c.j+'</span><span class="cal-txt">'+c.t+'</span></div>';});
+    html += '</div>';
+  }
+  if(plan.reprisePost.length){
+    html += '<div class="section-block"><div class="section-block-title">Reprise post-opératoire</div>';
+    plan.reprisePost.forEach(r=>{html+='<div class="result-detail-row"><span class="dot-accent dot-green">●</span><span><strong>'+r.titre+' :</strong> '+r.txt+'</span></div>';});
+    html += '</div>';
+  }
+  html += '</div></div>';
+  html += '<button class="calc-btn" style="margin-top:12px;" onclick="initPreopWizard()">← Recommencer</button>';
+  document.getElementById('preop-wizard').style.display='none';
+  document.getElementById('preop-result').innerHTML = html;
+}
+
+// ============== CHIRURGIES ==============
+function renderChir(){
+  const c = document.getElementById('chir-list');
+  let h = '';
+  CHIR_DATA.forEach((s)=>{
+    h += '<div class="spec-card" onclick="toggleSpec(this)"><div class="spec-card-title">'+s.nom+' <span class="chev">▾</span></div><div class="spec-card-detail"><div class="risk-col">';
+    if(s.items.low && s.items.low.length) h += '<div class="risk-box"><div class="risk-box-h low">Risque faible</div><ul class="risk-list">'+s.items.low.map(i=>'<li>'+i+'</li>').join('')+'</ul></div>';
+    if(s.items.hi && s.items.hi.length) h += '<div class="risk-box"><div class="risk-box-h hi">Risque élevé</div><ul class="risk-list">'+s.items.hi.map(i=>'<li>'+i+'</li>').join('')+'</ul></div>';
+    if(s.items.veryhi && s.items.veryhi.length) h += '<div class="risk-box" style="grid-column:1/-1;"><div class="risk-box-h veryhi">Risque très élevé</div><ul class="risk-list">'+s.items.veryhi.map(i=>'<li>'+i+'</li>').join('')+'</ul></div>';
+    h += '</div>';
+    if(s.note) h += '<div class="alert-blue alert-block" style="margin-top:10px;"><span class="alert-icon">ℹ</span><div>'+s.note+'</div></div>';
+    h += '</div></div>';
+  });
+  c.innerHTML = h;
+}
+function toggleSpec(el){el.classList.toggle('open');}
+function toggleComplex(el){
+  const d = el.querySelector('.complex-sub');
+  if(d.style.display==='none') d.style.display='block';
+  else d.style.display='none';
+}
+
+// ============== PRESCRIPTION ==============
+function calcDose(){
+  const mol=document.getElementById('presc-mol').value;
+  const poids=parseFloat(document.getElementById('presc-poids').value)||0;
+  const dfg=parseFloat(document.getElementById('presc-dfg').value)||999;
+  if(!mol){document.getElementById('presc-result').style.display='none';return;}
+  let dose='',sub='',extra='';
+  const W = poids||70;
+
+  if(mol==='enox-cur'){
+    if(dfg<15){dose='Tinzaparine 175 UI/kg ×1/j préférée';sub='DFG <15 — énoxaparine NON recommandée. Tinzaparine '+Math.round(W*175)+' UI ×1/j SC';extra=warn('Nouveauté RFE 2026 : tinzaparine en IRC terminale (avis expert).');}
+    else if(dfg<30){dose=Math.round(W*100)+' UI × 1/j SC';sub='Nouveauté RFE 2026 : énoxaparine 100 UI/kg ×1/j en IRC sévère (DFG 15-29). Poids '+W+' kg.';extra=warn('Anti-Xa 4-6h après 3ème inj si traitement >72h. Objectif <1,5 UI/mL.');}
+    else if(W>=100){dose='10 000 UI × 2/j SC (dose capée)';sub='Poids '+W+' kg ≥100 kg — dose capée RFE 2026';extra=info('Présentation maximale, 1 seule injection.');}
+    else {dose=Math.round(W*100)+' UI × 2/j SC';sub='100 UI/kg ×2/j — Poids '+W+' kg';extra=info('Dernière injection 24h avant geste.');}
+  } else if(mol==='tinza-cur'){
+    if(W>=100){dose='18 000 UI × 1/j SC (dose capée)';sub='Poids '+W+' kg ≥100 kg';}
+    else {dose=Math.round(W*175)+' UI × 1/j SC';sub='175 UI/kg ×1/j — Poids '+W+' kg';}
+    if(dfg<30) extra=warn('RFE 2026 : tinzaparine 175 UI/kg ×1/j possible en IRC sévère/terminale.');
+  } else if(mol==='dalt-cur'){
+    if(W>=100){dose='18 000 UI × 1/j SC (dose capée)';sub='Poids '+W+' kg ≥100 kg';}
+    else {dose=Math.round(W*100)+' UI × 2/j SC';sub='100 UI/kg ×2/j — Poids '+W+' kg';}
+  } else if(mol==='enox-prev'){
+    if(dfg<15){dose='Non recommandée';sub='Énoxaparine CI en IRC terminale';}
+    else if(dfg<30){dose='2 000 UI × 1/j SC';sub='IRC sévère';}
+    else if(W>=150){dose='6 000 UI × 2/j SC';sub='Obésité ≥150 kg';}
+    else if(W>=100){dose='4 000 UI × 2/j SC OU 6 000 UI × 1/j';sub='IMC ≥40 ou poids ≥100 kg';}
+    else {dose='4 000 UI × 1/j SC';sub='Préventif standard';}
+    extra=info('Dernière injection 12h avant geste à risque. Rachi/péridurale : 12h avant pose cathéter.');
+  } else if(mol==='tinza-prev'){
+    if(W>=100){dose=Math.round(W*50)+' UI × 1/j SC';sub='Tinzaparine obésité 50 UI/kg';}
+    else {dose='4 500 UI × 1/j SC';sub='Préventif standard';}
+  } else if(mol==='hnf-ivse-cur'){
+    const bolus=Math.round(W*60);const ent=Math.round(W*500/24);
+    dose='Bolus '+bolus+' UI IV puis '+ent+' UI/h IVSE';sub='60 UI/kg bolus + 500 UI/kg/24h';
+    extra=info('TCA 1,5-3× témoin H4 de chaque changement.');
+  } else if(mol==='hnf-ivse-periop'){
+    let uih=0;
+    if(W<50) uih=700;
+    else if(W<=75) uih=1000;
+    else if(W<=100) uih=1250;
+    else if(W<=150) uih=1500;
+    else uih=1750;
+    const ml=(uih/500).toFixed(1);
+    dose=uih+' UI/h (≈ '+ml+' ml/h à 25000 UI/50 ml)';
+    sub='Poids '+W+' kg — Schéma RFE 2026 Table 10 (péri-procédural)';
+    extra=warn('Pas de bolus péri-procédural. 1ère mesure anti-Xa H6.');
+  } else if(mol==='hnf-sc-cur'){
+    const dose1=Math.round(W*333);const dose2=Math.round(W*250);
+    dose='J-3 soir : '+dose1+' UI SC, puis '+dose2+' UI/12h, dernière dose J-1 matin';sub='Relais préop RFE 2026 (R10.5.2) — Poids '+W+' kg';
+    extra=info('Pas de surveillance biologique. Alternative à HNF IVSE en ambulatoire.');
+  } else if(mol==='hnf-sc-prev'){
+    dose='5 000 UI × 2-3/j SC';sub='Calciparine® préventive';
+    extra=info('Arrêt 4-6h avant geste standard. Rachi/péridurale : 12h avant ponction.');
+  } else if(mol==='apixa-fa'){
+    if(dfg<15){dose='2,5 mg × 2/j (hors AMM, FDA US)';sub='IRC terminale — avis spécialisé';}
+    else if(dfg<30){dose='2,5 mg × 2/j';sub='IRC sévère (DFG 15-29)';}
+    else {const red=W&&W<=60;dose=red?'2,5 mg × 2/j (dose réduite si ≥2 critères)':'5 mg × 2/j';sub='≥2 critères : âge ≥80, poids ≤60 kg, créat ≥133 µmol/L';}
+  } else if(mol==='apixa-mtev'){
+    if(dfg<15){dose='CONTRE-INDIQUÉ';sub='DFG <15';}
+    else{dose='10 mg × 2/j × 7j puis 5 mg × 2/j';sub='TVP/EP phase aiguë + entretien';}
+  } else if(mol==='riva-fa'){
+    if(dfg<15){dose='15 mg × 1/j (hors AMM, FDA US)';sub='IRC terminale';}
+    else if(dfg<50){dose='15 mg × 1/j';sub='DFG '+dfg+' (15-49)';}
+    else {dose='20 mg × 1/j (repas du soir)';sub='FA non valvulaire';}
+  } else if(mol==='riva-mtev'){
+    if(dfg<15){dose='CONTRE-INDIQUÉ';sub='DFG <15';}
+    else {dose='15 mg × 2/j × 3 sem puis 20 mg × 1/j';sub='TVP/EP';}
+  } else if(mol==='dabi-fa'){
+    if(dfg<30){dose='CONTRE-INDIQUÉ';sub='DFG <30 — CI formelle';}
+    else if(dfg<50){dose='110 mg × 2/j';sub='DFG '+dfg+' (30-49)';}
+    else {dose='150 mg × 2/j (110 mg si âge ≥80 ou vérapamil)';sub='FA standard';}
+  } else if(mol==='fonda-prev'){
+    if(dfg<30){dose='CONTRE-INDIQUÉ';sub='DFG <30';}
+    else {dose='2,5 mg × 1/j SC';sub='Arixtra® préventif';extra=danger('Pas d\'antidote. Dernière dose 36-48h avant geste.');}
+  } else if(mol==='fonda-cur'){
+    if(dfg<30){dose='CONTRE-INDIQUÉ';sub='DFG <30';}
+    else if(W<50){dose='5 mg × 1/j SC';sub='Poids <50 kg';}
+    else if(W<=100){dose='7,5 mg × 1/j SC';sub='Poids 50-100 kg';}
+    else {dose='10 mg × 1/j SC';sub='Poids >100 kg';}
+    extra=danger('Demi-vie 17h. NON recommandé pour relais péri-procédural.');
+  } else if(mol==='argatroban'){
+    dose='0,5 — 2 µg/kg/min IVSE';
+    sub='TIH — réanimation. Adapter selon TCA 1,5-3× témoin';
+    extra=info('Initiale 0,5 µg/kg/min si insuffisance hépatique. Demi-vie 50 min — pas de bolus.');
+  } else if(mol==='danaparoide'){
+    let bolus = '2 250 UI';
+    if(W<60) bolus='1 500 UI';
+    else if(W>75) bolus='3 000 UI';
+    if(W>90) bolus='3 750 UI';
+    dose='Bolus '+bolus+' IV puis 400 UI/h × 4h, 300 UI/h × 4h, 200 UI/h après';
+    sub='TIH — alternative à argatroban. Anti-Xa danaparoïde 0,5-0,8 UI/mL';
+    extra=danger('CONTRE-INDIQUÉ pour relais péri-procédural (demi-vie 24h, délai >5j post-arrêt). Réactivité croisée TIH ~5-10%.');
+  }
+
+  if(!dose) return;
+  document.getElementById('result-dose').textContent=dose;
+  document.getElementById('result-sub').textContent=sub;
+  document.getElementById('result-extra').innerHTML=extra||'';
+  document.getElementById('presc-result').style.display='block';
+}
+
+// ============== SYNTHÈSE DYNAMIQUE ==============
+function dsGenerate(){
+  const mol=document.getElementById('ds-mol').value;
+  const indic=document.getElementById('ds-indic').value;
+  const rhRaw=document.getElementById('ds-rh').value;
+  const poids=parseFloat(document.getElementById('ds-poids').value)||0;
+  const dfgVal=parseFloat(document.getElementById('ds-dfg').value)||90;
+  const alr=document.getElementById('ds-alr').value;
+  if(!mol||!indic||!rhRaw){alert('Molécule, indication et risque hémorragique requis');return;}
+
+  // Normaliser molécule aspirine pour l'algorithme
+  let molKey = mol;
+  if(mol==='aspirine-1'||mol==='aspirine-2') molKey = 'aspirine';
+
+  // Override risque H si ALR neuraxiale
+  let rh = rhRaw;
+  if(alr==='neuraxial' && rh!=='tres-eleve') rh='tres-eleve';
+
+  const dfg = dfgFromVal(dfgVal);
+  const plan = computePlan(molKey, indic, rh, dfg, poids||70);
+
+  // Override aspirine prévention primaire vs secondaire
+  if(mol==='aspirine-1'){
+    plan.details.unshift('Indication = PRÉVENTION PRIMAIRE — arrêt acceptable si risque H élevé');
+  } else if(mol==='aspirine-2'){
+    plan.details.unshift('Indication = PRÉVENTION SECONDAIRE — poursuite préférée si possible (post-SCA, stent, AOMI, AVC)');
+  }
+
+  let html='<div class="result-card"><div class="result-header"><div class="result-header-title">'+plan.titre+'</div></div><div class="result-body">';
+  html+='<div class="result-delay">'+plan.delai+'</div><div class="result-delay-label">Poids '+(poids||'?')+' kg · DFG '+dfgVal+' ml/min · ALR: '+(alr==='non'?'non':alr)+'</div>';
+  if(plan.alerte) html+='<div class="alert-red alert-block" style="margin-top:12px;"><span class="alert-icon">⚠</span><div>'+plan.alerte+'</div></div>';
+  if(plan.relais) html+='<div class="alert-orange alert-block"><span class="alert-icon">⚑</span><div><strong>Relais :</strong> '+plan.relais+'</div></div>';
+
+  if(plan.hbpmDoses){
+    html += '<div class="alert-purple alert-block"><span class="alert-icon">★</span><div><strong>'+plan.hbpmDoses.schema+'</strong></div></div>';
+    html += '<div class="info-block"><div class="info-block-title">Doses HBPM précises (poids '+(poids||'?')+' kg, DFG '+dfgVal+')</div>';
+    plan.hbpmDoses.doseLines.forEach(d=>{
+      html += '<div class="result-detail-row"><span class="dot-accent">●</span><span>'+d+'</span></div>';
+    });
+    if(plan.hbpmDoses.alertes.length){
+      plan.hbpmDoses.alertes.forEach(a=>{
+        html += '<div class="alert-orange alert-block" style="margin-top:8px;"><span class="alert-icon">⚠</span><div>'+a+'</div></div>';
+      });
+    }
+    html += '</div>';
+  }
+
+  if(alr==='neuraxial'){
+    html+='<div class="alert-purple alert-block"><span class="alert-icon">★</span><div><strong>ALR neuraxiale</strong> — risque très élevé appliqué : AOD J-5 / AVK INR ≤1,2. HBPM curative 24h avant, préventive 12h avant. Cathéter péridural : pas d\'AC curative en place, délai 24h après retrait.</div></div>';
+  } else if(alr==='profond'){
+    html+='<div class="alert-blue alert-block"><span class="alert-icon">ℹ</span><div><strong>Bloc périphérique profond</strong> : pas de donnée robuste pour classer en "très élevé". Gestion = risque H élevé standard. Discussion collégiale.</div></div>';
+  } else if(alr==='superficiel'){
+    html+='<div class="alert-green alert-block"><span class="alert-icon">✓</span><div><strong>Bloc superficiel compressible</strong> : risque H faible — gestion standard.</div></div>';
+  }
+
+  if(plan.details.length){
+    html+='<div class="section-block"><div class="section-block-title">Détails RFE 2026</div>';
+    plan.details.forEach(d=>{html+='<div class="result-detail-row"><span class="dot-accent">●</span><span>'+d+'</span></div>';});
+    html+='</div>';
+  }
+  if(plan.calendrier.length){
+    html+='<div class="section-block"><div class="section-block-title">Calendrier pratique</div>';
+    plan.calendrier.forEach(c=>{html+='<div class="cal-step"><span class="cal-day">'+c.j+'</span><span class="cal-txt">'+c.t+'</span></div>';});
+    html+='</div>';
+  }
+  if(plan.reprisePost.length){
+    html+='<div class="section-block"><div class="section-block-title">Reprise post-opératoire</div>';
+    plan.reprisePost.forEach(r=>{html+='<div class="result-detail-row"><span class="dot-accent dot-green">●</span><span><strong>'+r.titre+' :</strong> '+r.txt+'</span></div>';});
+    html+='</div>';
+  }
+
+  html+='<div class="section-block"><div class="section-block-title">Messages de sécurité</div>';
+  html+='<div class="result-detail-row"><span class="dot-accent dot-red">●</span><span>Relais JAMAIS systématique : dépend du risque thrombotique ET hémorragique.</span></div>';
+  html+='<div class="result-detail-row"><span class="dot-accent dot-red">●</span><span>AOD : jamais de relais héparinique sauf exception multidisciplinaire.</span></div>';
+  html+='<div class="result-detail-row"><span class="dot-accent">●</span><span>Vérifier l\'hémostase chirurgicale avant toute reprise curative.</span></div>';
+  if(dfgVal<50) html+='<div class="result-detail-row"><span class="dot-accent dot-orange">●</span><span>DFG <50 : module IRC pour ajustement posologique ET délais.</span></div>';
+  if(poids&&(poids>=100||poids<50)) html+='<div class="result-detail-row"><span class="dot-accent dot-orange">●</span><span>Poids extrême : adapter doses HBPM (capées à 100 kg péri-procédural).</span></div>';
+  if(indic==='complex') html+='<div class="result-detail-row"><span class="dot-accent dot-red">●</span><span>Situation complexe : avis centre d\'hémostase référent OBLIGATOIRE.</span></div>';
+  html+='</div>';
+
+  html+='</div></div>';
+  document.getElementById('ds-result').innerHTML=html;
+}
+
+// Init
+initPreopWizard();
+</script>
+
+
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('./sw.js').catch(function (err) {
+      console.log('SW registration failed', err);
+    });
+  });
+}
+</script>
+
+</body>
+</html>
