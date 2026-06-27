@@ -4,13 +4,6 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>AntiCoag AR — RFE 2026</title>
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="AntiCoag AR">
-<meta name="theme-color" content="#0f1117">
-<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
-<link rel="manifest" href="manifest.webmanifest">
-
 <style>
   :root {
     --bg:#0f1117;--bg2:#181c27;--bg3:#1e2333;--card:#1a1f2e;
@@ -138,6 +131,7 @@
   .risk-box-h.low{color:var(--green);}
   .risk-box-h.hi{color:var(--red);}
   .risk-box-h.veryhi{color:#ff7b9c;}
+  .risk-box-h.noarret{color:var(--teal);}
   .complex-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius2);padding:14px;margin-bottom:10px;cursor:pointer;transition:all .15s;}
   .complex-card:hover{border-color:var(--border2);transform:translateY(-1px);}
   .complex-title{font-size:var(--fs-sm);font-weight:700;color:var(--text);margin-bottom:4px;}
@@ -147,6 +141,15 @@
     .calc-form .form-row{grid-template-columns:1fr;}
   }
 </style>
+
+<!-- PWA / GitHub Pages -->
+<meta name="theme-color" content="#181c27">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="AntiCoag AR">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.json?v=2026-06-27-v2">
+<link rel="apple-touch-icon" href="icons/icon-192.png?v=2026-06-27-v2">
+
 </head>
 <body>
 
@@ -377,16 +380,16 @@
 
   <div class="info-block">
     <div class="info-block-title">Reprise AVK — règles générales</div>
-    <div class="result-detail-row"><span class="dot-accent dot-green">●</span><span><strong>R4.1</strong> — Après procédure à risque H élevé : reprendre AVK dans les <strong>24 premières heures</strong>, à la posologie habituelle, SANS dose de charge.</span></div>
-    <div class="result-detail-row"><span class="dot-accent">●</span><span><strong>R4.2</strong> — Si reprise AVK impossible dans 24h : héparines curatives (HBPM de préférence à HNF), idéalement entre <strong>48 et 72h</strong> postop.</span></div>
-    <div class="result-detail-row"><span class="dot-accent">●</span><span><strong>R4.3</strong> — Si héparines curatives postop : arrêt dès <strong>1er INR ≥ 2</strong>.</span></div>
-    <div class="result-detail-row"><span class="dot-accent dot-orange">●</span><span><strong>R4.4</strong> — Chevauchement HBPM+AVK non acceptable dans la 1ère semaine (ex: PTH, chir rachis, éventration complexe) : différer la reprise AVK de quelques jours après la reprise des héparines.</span></div>
+    <div class="result-detail-row"><span class="dot-accent dot-green">●</span><span>Après procédure à risque H élevé : reprendre AVK dans les <strong>24 premières heures</strong>, à la posologie habituelle, SANS dose de charge.</span></div>
+    <div class="result-detail-row"><span class="dot-accent">●</span><span>Si reprise AVK impossible dans 24h : héparines curatives (HBPM de préférence à HNF), idéalement entre <strong>48 et 72h</strong> postop.</span></div>
+    <div class="result-detail-row"><span class="dot-accent">●</span><span>Si héparines curatives postop : arrêt dès <strong>1er INR ≥ 2</strong>.</span></div>
+    <div class="result-detail-row"><span class="dot-accent dot-orange">●</span><span>Chevauchement HBPM+AVK non acceptable dans la 1ère semaine (ex: PTH, chir rachis, éventration complexe) : différer la reprise AVK de quelques jours après la reprise des héparines.</span></div>
   </div>
 
   <div class="info-block">
     <div class="info-block-title">Reprise AOD — règles générales</div>
-    <div class="result-detail-row"><span class="dot-accent dot-green">●</span><span><strong>R4.5 — Nouveauté RFE 2026 :</strong> Après procédure à risque H élevé, reprendre l'AOD idéalement entre <strong>48h et 72h</strong> postop selon son schéma habituel (plus tôt = sur-risque hémorragique).</span></div>
-    <div class="result-detail-row"><span class="dot-accent">●</span><span><strong>R4.6</strong> — Si reprise AOD impossible : héparines curatives (HBPM de préférence), 48-72h postop.</span></div>
+    <div class="result-detail-row"><span class="dot-accent dot-green">●</span><span><strong>Nouveauté :</strong> Après procédure à risque H élevé, reprendre l'AOD idéalement entre <strong>48h et 72h</strong> postop selon son schéma habituel (plus tôt = sur-risque hémorragique).</span></div>
+    <div class="result-detail-row"><span class="dot-accent">●</span><span>Si reprise AOD impossible : héparines curatives (HBPM de préférence), 48-72h postop.</span></div>
     <div class="result-detail-row"><span class="dot-accent">●</span><span>Pas de chevauchement AOD ↔ héparines. AOD démarré à la place de l'injection HBPM, ou 3h après arrêt HNF IVSE.</span></div>
   </div>
 
@@ -401,10 +404,10 @@
 
   <div class="info-block">
     <div class="info-block-title">Thromboprophylaxie veineuse</div>
-    <div class="result-detail-row"><span class="dot-accent dot-green">●</span><span><strong>R4.7</strong> — Dans l'attente de l'anticoagulation curative : thromboprophylaxie post-procédurale selon indications et modalités habituelles.</span></div>
+    <div class="result-detail-row"><span class="dot-accent dot-green">●</span><span>Dans l'attente de l'anticoagulation curative : thromboprophylaxie post-procédurale selon indications et modalités habituelles.</span></div>
     <div class="result-detail-row"><span class="dot-accent">●</span><span>Interruption dès que le patient est anticoagulé de façon curative (HBPM/HNF/AOD curatif ou INR ≥ 2).</span></div>
-    <div class="result-detail-row"><span class="dot-accent dot-orange">●</span><span><strong>R7.14</strong> — Si risque H élevé + risque thromboembolique veineux élevé : compression pneumatique intermittente per- et postopératoire en association.</span></div>
-    <div class="result-detail-row"><span class="dot-accent dot-red">●</span><span><strong>R7.15</strong> — Contentions élastiques graduées : NON recommandées pour thromboprophylaxie péri-procédurale.</span></div>
+    <div class="result-detail-row"><span class="dot-accent dot-orange">●</span><span>Si risque H élevé + risque thromboembolique veineux élevé : compression pneumatique intermittente per- et postopératoire en association.</span></div>
+    <div class="result-detail-row"><span class="dot-accent dot-red">●</span><span>Contentions élastiques graduées : NON recommandées pour thromboprophylaxie péri-procédurale.</span></div>
   </div>
 </div>
 
@@ -466,7 +469,7 @@
 <!-- TIH -->
 <div class="section" id="section-tih">
   <div class="sec-title">Thrombopénie induite par l'héparine (TIH)</div>
-  <div class="sec-sub">Diagnostic & gestion péri-procédurale (RFE 2026 + référentiel GIHP/SFTH)</div>
+  <div class="sec-sub">Diagnostic & gestion péri-procédurale (référentiel GIHP/SFTH)</div>
 
   <div class="info-block">
     <div class="info-block-title">Score 4T — Probabilité pré-test</div>
@@ -509,7 +512,7 @@
   </div>
 
   <div class="info-block">
-    <div class="info-block-title">Procédure invasive sous TIH (RFE 2026)</div>
+    <div class="info-block-title">Procédure invasive sous TIH</div>
     <div class="result-detail-row"><span class="dot-accent dot-red">●</span><span><strong>CONTACT obligatoire avec centre d'hémostase spécialisée</strong> avant toute procédure non différable.</span></div>
     <div class="result-detail-row"><span class="dot-accent">●</span><span>Risque thrombotique majeur dans le 1er mois post-diagnostic. Anticoagulation non héparinique curative ≥1 mois (3-6 mois si ETEV).</span></div>
     <div class="result-detail-row"><span class="dot-accent dot-red">●</span><span><strong>Héparines CONTRE-INDIQUÉES</strong> en post-procédure quel que soit le délai du diagnostic.</span></div>
@@ -689,11 +692,11 @@
     </div>
   </div>
   <div class="complex-card" onclick="toggleComplex(this)">
-    <div class="complex-title">MTEV &lt; 1 mois sous AOD (Q7.8 RFE 2026) <span class="chev" style="float:right;">▾</span></div>
+    <div class="complex-title">MTEV &lt; 1 mois sous AOD <span class="chev" style="float:right;">▾</span></div>
     <div class="complex-sub" style="display:none;margin-top:10px;">
       <div class="result-detail-row"><span class="dot-accent dot-red">●</span><span>Patient programmé pour procédure à risque H élevé + traité par AOD pour EP/TVP proximale &lt; 1 mois.</span></div>
       <div class="result-detail-row"><span class="dot-accent">●</span><span>Stratégie personnalisée de façon MULTIDISCIPLINAIRE.</span></div>
-      <div class="result-detail-row"><span class="dot-accent">●</span><span>Discuter : report de la procédure, mise en place pré-procédurale d'un filtre cave optionnel (R7.11).</span></div>
+      <div class="result-detail-row"><span class="dot-accent">●</span><span>Discuter : report de la procédure, mise en place pré-procédurale d'un filtre cave optionnel.</span></div>
     </div>
   </div>
   <div class="complex-card" onclick="toggleComplex(this)">
@@ -760,7 +763,7 @@ const FICHES = {
       ['Risque H TRÈS ÉLEVÉ','Dernière prise J-5'],
       ['Relais préop','NON systématique'],
       ['Reprise risque H faible','≥6h après le geste'],
-      ['Reprise risque H élevé','48-72h postop (RFE 2026)']
+      ['Reprise risque H élevé','48-72h postop']
     ],
     surveillance:[
       ['Routine','Pas de dosage'],
@@ -881,7 +884,7 @@ const FICHES = {
     pharm:[['Classe','HBPM — ratio anti-Xa/IIa 3,6'],['Élimination','Rénale (++++)'],['Demi-vie','3-6 h SC']],
     doses:[
       ['Curatif standard','100 UI/kg × 2/j SC'],
-      ['Curatif IRC sévère DFG 15-29','100 UI/kg × 1/j (nouveauté RFE 2026)'],
+      ['Curatif IRC sévère DFG 15-29','100 UI/kg × 1/j (nouveauté)'],
       ['Préventif standard','4 000 UI × 1/j SC'],
       ['Préventif IMC ≥40 / poids ≥100 kg','4 000 UI ×2/j ou 6 000 UI ×1/j'],
       ['Préventif IRC 15-29','2 000 UI × 1/j'],
@@ -956,7 +959,7 @@ const FICHES = {
       ['IVSE péri-procédural 75-100 kg','1 250 UI/h'],
       ['IVSE péri-procédural 100-150 kg','1 500 UI/h'],
       ['IVSE péri-procédural >150 kg','1 750 UI/h'],
-      ['SC curatif relais préop (RFE 2026)','333 UI/kg J-3 soir, puis 250 UI/kg/12h, dernière dose J-1 matin'],
+      ['SC curatif relais préop','333 UI/kg J-3 soir, puis 250 UI/kg/12h, dernière dose J-1 matin'],
       ['SC préventif (Calciparine®)','5 000 UI × 2-3/j']
     ],
     arret:[
@@ -1137,9 +1140,10 @@ const CHIR_DATA = [
   }},
 
   {nom:'Cardiologie interventionnelle',items:{
-    low:['Fermeture auricule gauche (si indication anticoagulant-intolérance)'],
-    hi:['Implantation PM/DAI endocavitaire','Ablation endocavitaire flutter/FA','Procédures coronaires (angioplastie, stent)','TAVI','Clips mitraux/tricuspidiens, valve percutanée']
-  },note:'Ablation flutter/FA : poursuite AC selon ESC. TAVI : interrompre AC 48h avant et reprendre le jour même.'},
+    noarret:['Ablation endocavitaire par cathéter : flutter et fibrillation atriale supraventriculaire','Explorations électrophysiologiques','Intervention coronaire percutanée (angioplastie, stent)','Cardioversion électrique'],
+    low:['Ablation endocavitaire par cathéter hors arythmies atriales','Ablation d\'arythmie par voie épicardique','Stimulateurs et défibrillateurs de tous types','Réparation tricuspide percutanée (TriClip)','Remplacement valvulaire tricuspide percutané (TTVR)','Fermeture percutanée du foramen ovale perméable','Fermeture percutanée de communication interauriculaire'],
+    hi:['Défibrillateurs extravasculaires par voie sous-costale','Réparation mitrale percutanée (MitraClip)','Remplacement valvulaire aortique percutané (TAVI, toutes voies d\'abord)','Remplacement valvulaire mitral percutané (TMVR)','Fermeture percutanée de communication interventriculaire','Fermeture percutanée de fuite para-valvulaire','Biopsie endomyocardique']
+  },note:'<strong>Sans arrêt</strong> : risque thrombotique majoré par la procédure → poursuite des anticoagulants. <strong>Risque faible</strong> : AOD = pas de prise le matin de la procédure ni la veille au soir ; AVK = maintien en zone thérapeutique. <strong>Risque élevé</strong> : arrêt des anticoagulants pour correction de l\'hémostase.'},
 
   {nom:'Chirurgie thoracique & cardio-vasculaire',items:{
     low:['Endoveineux superficiel/profond','Amputations mineures','Embolisations'],
@@ -1222,34 +1226,51 @@ function relaiHbpmDose(indic, dfg, poids){
   const W = poids||70;
   const result = {schema:'', doseLines:[], calendrier:[], alertes:[]};
 
-  // Cas IRC terminale : tinzaparine seule
+  // Cas IRC terminale : tinzaparine OU HNF calcique SC
   if(dfg==='dfg-term'){
-    const dt = Math.round(W*175);
-    result.schema = 'IRC terminale (DFG <15) — TINZAPARINE seule (avis expert)';
-    result.doseLines.push('<strong>Tinzaparine '+dt+' UI ×1/j SC</strong> (175 UI/kg, poids '+W+' kg)');
-    result.doseLines.push('Schéma à 2 injections seulement : J-3 soir et J-2 soir, RIEN J-1');
-    result.alertes.push('Énoxaparine non recommandée en IRC terminale. Alternative : HNF IVSE débutée J-3 soir, arrêt H-6.');
-    result.calendrier.push({j:'J-3', t:'1ère injection tinzaparine '+dt+' UI SC le SOIR'});
-    result.calendrier.push({j:'J-2', t:'2ème injection tinzaparine '+dt+' UI SC le SOIR (dernière dose)'});
-    result.calendrier.push({j:'J-1', t:'⛔ AUCUNE injection — INR si AVK, contrôle créat'});
+    const Wcap = Math.min(W, 100);
+    const isHeavyCap = W >= 100;
+    const dt = Math.round(Wcap*175);
+    const dtTxt = isHeavyCap ? '18 000 UI (dose capée à 100 kg)' : dt+' UI';
+    const hnfInit = Math.round(W*333);
+    const hnfEntr = Math.round(W*250);
+    result.schema = 'IRC terminale (DFG <15) — Tinzaparine OU HNF calcique SC';
+    result.doseLines.push('<strong>Option 1 — Tinzaparine '+dtTxt+' ×1/j SC</strong> (175 UI/kg, poids '+W+' kg)');
+    result.doseLines.push('Tinzaparine : J-3 soir et J-2 soir uniquement (2 doses), RIEN J-1');
+    result.doseLines.push('<strong>Option 2 — HNF calcique SC (Calciparine®)</strong> : '+hnfInit+' UI le soir de J-3 (333 UI/kg), puis '+hnfEntr+' UI/12h (250 UI/kg), dernière le matin de J-1');
+    result.doseLines.push('HNF calcique : pas de dosage biologique nécessaire');
+    if(isHeavyCap) result.alertes.push('Poids ≥100 kg : dose tinzaparine plafonnée à 18 000 UI.');
+    result.calendrier.push({j:'J-3', t:'Tinzaparine '+dtTxt+' SC le SOIR — OU HNF calcique '+hnfInit+' UI SC le SOIR (333 UI/kg)'});
+    result.calendrier.push({j:'J-2', t:'Tinzaparine '+dtTxt+' SC le SOIR (dernière) — OU HNF calcique '+hnfEntr+' UI SC /12h (matin + soir)'});
+    result.calendrier.push({j:'J-1', t:'Tinza : ⛔ aucune injection. HNF calcique : '+hnfEntr+' UI SC le MATIN (dernière dose), rien le soir. INR si AVK, contrôle créat'});
+    if(indic==='mtev-lt3m') result.alertes.push('MTEV <1 mois : stratégie multidisciplinaire, ± report si possible, ± discussion filtre cave.');
     return result;
   }
 
-  // Cas IRC sévère DFG 15-29 : tinzaparine ou énoxaparine 1×/j (2 doses)
+  // Cas IRC sévère DFG 15-29 : tinzaparine, énoxaparine 1×/j OU HNF calcique SC
   if(dfg==='dfg-sev'){
-    const de = Math.round(W*100);
-    const dt = Math.round(W*175);
-    result.schema = 'IRC sévère (DFG 15-29) — Schéma adapté RFE 2026 (2 doses uniquement)';
+    const Wcap = Math.min(W, 100);
+    const isHeavyCap = W >= 100;
+    const de = Math.round(Wcap*100);
+    const dt = Math.round(Wcap*175);
+    const deTxt = isHeavyCap ? '10 000 UI (dose capée à 100 kg)' : de+' UI';
+    const dtTxt = isHeavyCap ? '18 000 UI (dose capée à 100 kg)' : dt+' UI';
+    const hnfInit = Math.round(W*333);
+    const hnfEntr = Math.round(W*250);
+    result.schema = 'IRC sévère (DFG 15-29) — Tinzaparine, énoxaparine OU HNF calcique SC';
     if(indic==='valve'){
       result.alertes.push('Valve mécanique + IRC sévère : AVIS SPÉCIALISÉ recommandé. HNF IVSE possiblement préférable.');
     }
-    result.doseLines.push('<strong>Option 1 — Tinzaparine '+dt+' UI ×1/j SC</strong> (175 UI/kg)');
-    result.doseLines.push('<strong>Option 2 — Énoxaparine '+de+' UI ×1/j SC</strong> (100 UI/kg, nouveauté RFE 2026)');
-    result.doseLines.push('Schéma : J-3 soir + J-2 soir uniquement (2 doses), RIEN J-1');
-    result.calendrier.push({j:'J-3', t:'1ère inj tinza '+dt+' UI OU énox '+de+' UI SC le SOIR'});
-    result.calendrier.push({j:'J-2', t:'2ème inj tinza '+dt+' UI OU énox '+de+' UI SC le SOIR (dernière dose)'});
-    result.calendrier.push({j:'J-1', t:'⛔ AUCUNE injection HBPM — Contrôle INR (AVK) et créat'});
+    result.doseLines.push('<strong>Option 1 — Tinzaparine '+dtTxt+' ×1/j SC</strong> (175 UI/kg)');
+    result.doseLines.push('<strong>Option 2 — Énoxaparine '+deTxt+' ×1/j SC</strong> (100 UI/kg)');
+    result.doseLines.push('HBPM : J-3 soir + J-2 soir uniquement (2 doses), RIEN J-1');
+    result.doseLines.push('<strong>Option 3 — HNF calcique SC (Calciparine®)</strong> : '+hnfInit+' UI le soir de J-3 (333 UI/kg), puis '+hnfEntr+' UI/12h (250 UI/kg), dernière le matin de J-1, sans dosage');
+    result.calendrier.push({j:'J-3', t:'Tinza '+dtTxt+' OU énox '+deTxt+' SC le SOIR — OU HNF calcique '+hnfInit+' UI SC le SOIR'});
+    result.calendrier.push({j:'J-2', t:'Tinza '+dtTxt+' OU énox '+deTxt+' SC le SOIR (dernière) — OU HNF calcique '+hnfEntr+' UI SC /12h'});
+    result.calendrier.push({j:'J-1', t:'HBPM : ⛔ aucune injection. HNF calcique : '+hnfEntr+' UI SC le MATIN (dernière), rien le soir. Contrôle INR (AVK) et créat'});
+    if(isHeavyCap) result.alertes.push('Poids ≥100 kg : doses HBPM plafonnées (énox 10 000 UI, tinza 18 000 UI) — sécurité péri-procédurale.');
     result.alertes.push('Pas de surveillance anti-Xa si <72h. Si traitement >72h : objectif anti-Xa <1,5 UI/mL à H4-6 de la 3ème inj.');
+    if(indic==='mtev-lt3m') result.alertes.push('MTEV <1 mois : stratégie multidisciplinaire, ± report si possible, ± discussion filtre cave.');
     return result;
   }
 
@@ -1273,28 +1294,28 @@ function relaiHbpmDose(indic, dfg, poids){
     doseTinza = Math.round(W*175)+' UI ×1/j SC (175 UI/kg)';
   }
 
-  // VALVE MÉCANIQUE → ÉNOXAPARINE 2×/J PRIORITAIRE (RFE 2026 R6.1)
+  // VALVE MÉCANIQUE → ÉNOXAPARINE 2×/J PRIORITAIRE
   if(indic==='valve'){
-    result.schema = 'Valve mécanique — RFE 2026 R6.1 : HBPM en 2 injections/j PRÉFÉRÉE (énoxaparine)';
+    result.schema = 'Valve mécanique — HBPM en 2 injections/j PRÉFÉRÉE (énoxaparine)';
     result.doseLines.push('<strong>1ère intention — Énoxaparine '+doseEnox+'</strong>');
-    result.doseLines.push('Tinzaparine 1×/j possible mais 2 inj/j préférées par la RFE 2026 pour valves mécaniques');
-    result.doseLines.push('Schéma horaire : 1ère injection J-3 SOIR, dernière injection J-1 MATIN (matin = 12h avant geste, demi-dose discutée mais RFE 2026 dit dose curative)');
+    result.doseLines.push('Tinzaparine 1×/j possible mais 2 inj/j préférées pour les valves mécaniques');
+    result.doseLines.push('Schéma horaire : 1ère injection J-3 SOIR, dernière injection J-1 MATIN (matin = 12h avant le geste, dose curative)');
     result.calendrier.push({j:'J-3', t:'1ère inj énoxaparine '+doseEnox.split(' SC')[0]+' SC le SOIR (~20h)'});
     result.calendrier.push({j:'J-2', t:'Énoxaparine '+doseEnox.split(' SC')[0]+' SC matin (~8h) ET soir (~20h)'});
     result.calendrier.push({j:'J-1', t:'Énoxaparine '+doseEnox.split(' SC')[0]+' SC le MATIN (~8h) — DERNIÈRE DOSE. Pas d\'injection le soir.'});
-    result.alertes.push('Pas de contrôle anti-Xa systématique le matin de l\'intervention (R6.1).');
-    result.alertes.push('Programmer la procédure le matin si possible (R6.2) pour ne pas prolonger l\'arrêt.');
-    if(isHeavyCap) result.alertes.push('Poids ≥100 kg : dose capée à 10 000 UI ×2/j (présentation maximale, sécurité péri-procédurale RFE 2026).');
+    result.alertes.push('Pas de contrôle anti-Xa systématique le matin de l\'intervention.');
+    result.alertes.push('Programmer la procédure le matin si possible pour ne pas prolonger l\'arrêt.');
+    if(isHeavyCap) result.alertes.push('Poids ≥100 kg : dose capée à 10 000 UI ×2/j (présentation maximale, sécurité péri-procédurale).');
     return result;
   }
 
-  // FA + ATCD AVC (R5.3) ou MTEV <3 mois (R7.4) → HBPM curative (souvent énox 2/j ou tinza 1/j)
+  // FA + ATCD AVC ou MTEV <3 mois → HBPM curative (souvent énox 2/j ou tinza 1/j)
   if(indic==='fa-avc' || indic==='mtev-lt3m'){
-    const titre = indic==='fa-avc' ? 'FA + ATCD AVC (R5.3)' : 'MTEV <3 mois (R7.4)';
+    const titre = indic==='fa-avc' ? 'FA + ATCD AVC' : 'MTEV <3 mois';
     result.schema = titre + ' — HBPM curative — schéma 2/j (énoxaparine) OU 1/j (tinzaparine)';
     result.doseLines.push('<strong>Option 1 (recommandée si DFG normal) — Énoxaparine '+doseEnox+'</strong>');
     result.doseLines.push('<strong>Option 2 — Tinzaparine '+doseTinza+'</strong>');
-    result.doseLines.push('Schéma horaire : 1ère inj J-3 SOIR, dernière inj au plus tard J-1 MATIN (R5.3/R7.4)');
+    result.doseLines.push('Schéma horaire : 1ère inj J-3 SOIR, dernière inj au plus tard J-1 MATIN');
 
     if(indic==='fa-avc'){
       result.calendrier.push({j:'J-3', t:'1ère inj énox '+doseEnox.split(' SC')[0]+' SC SOIR — OU tinza '+doseTinza.split(' SC')[0]+' SC SOIR'});
@@ -1305,9 +1326,9 @@ function relaiHbpmDose(indic, dfg, poids){
       result.calendrier.push({j:'J-2', t:'Énox '+doseEnox.split(' SC')[0]+' MATIN + SOIR — OU tinza '+doseTinza.split(' SC')[0]+' SOIR'});
       result.calendrier.push({j:'J-1', t:'Énox '+doseEnox.split(' SC')[0]+' MATIN (dernière) — OU PAS de tinza si schéma 1/j'});
     }
-    result.alertes.push('Pas de contrôle anti-Xa systématique le matin de l\'intervention (R5.3/R7.4).');
-    if(isHeavyCap) result.alertes.push('Poids ≥100 kg : dose capée RFE 2026.');
-    if(indic==='mtev-lt3m') result.alertes.push('Si MTEV <1 mois : discuter filtre cave optionnel (R7.11).');
+    result.alertes.push('Pas de contrôle anti-Xa systématique le matin de l\'intervention.');
+    if(isHeavyCap) result.alertes.push('Poids ≥100 kg : dose capée.');
+    if(indic==='mtev-lt3m') result.alertes.push('MTEV <1 mois : stratégie multidisciplinaire, ± report si possible, ± discussion filtre cave.');
     return result;
   }
 
@@ -1519,15 +1540,15 @@ function computePlan(mol,indic,rh,dfg,poids){
     out.titre=molLabel+' — Procédure à risque hémorragique faible';
     if(isAOD){
       out.delai='Sauter la prise du soir veille ET du matin';
-      out.details.push('Quel que soit le schéma (1 matin, 1 soir, ou 2/j) — R2.2 RFE 2026');
-      out.details.push('Quel que soit le stade d\'IRC (R10.2)');
+      out.details.push('Quel que soit le schéma (1 matin, 1 soir, ou 2/j)');
+      out.details.push('Quel que soit le stade d\'IRC');
       out.details.push('Aucun relais héparinique');
       out.calendrier.push({j:'J-1',t:'Pas de prise du soir'});
       out.calendrier.push({j:'J0',t:'Pas de prise du matin — procédure'});
       out.calendrier.push({j:'J0',t:'Reprise AOD ≥6h après la fin du geste, à la posologie habituelle'});
     } else if(isAVK){
       out.delai='Poursuivre l\'AVK + INR dans la semaine précédant la procédure';
-      out.details.push('Vérifier absence de surdosage (R2.1 RFE 2026)');
+      out.details.push('Vérifier absence de surdosage');
       out.calendrier.push({j:'J-7 à J-1',t:'Contrôle INR — vérifier absence de surdosage'});
       out.calendrier.push({j:'J0',t:'Procédure sous AVK (INR thérapeutique)'});
       out.calendrier.push({j:'J+0/+1',t:'AVK à l\'heure habituelle à la posologie habituelle'});
@@ -1552,19 +1573,19 @@ function computePlan(mol,indic,rh,dfg,poids){
     }
     out.titre=molLabel+' — Risque H '+(isVeryHi?'TRÈS ÉLEVÉ':'élevé')+' (DFG '+dfgLabel(dfg)+')';
     out.delai='Dernière prise '+derniere+', sans relais héparinique';
-    out.details.push('RFE 2026 — R3.3 / R10.3 / R5.5');
-    out.details.push('Aucun dosage AOD de routine avant la procédure (R3.4)');
+    out.details.push('Délais d\'arrêt selon l\'AVK');
+    out.details.push('Aucun dosage AOD de routine avant la procédure');
     if(isVeryHi) out.details.push('Risque H très élevé : objectif concentration AOD < 30 ng/mL');
 
     if(indic==='fa'||indic==='fa-avc'){
-      out.details.push('FA : pas de relais quel que soit le terrain (R5.5)');
-      if(indic==='fa-avc') out.details.push('ATCD AVC/AIT : différer la procédure ≥3 mois après AVC si possible (R5.1)');
+      out.details.push('FA : pas de relais quel que soit le terrain');
+      if(indic==='fa-avc') out.details.push('ATCD AVC/AIT : différer la procédure ≥3 mois après AVC si possible');
     } else if(indic==='valve'){
       out.alerte='Valve mécanique + AOD : association NON recommandée (AOD CI en valve méca). Vérifier cohérence du traitement.';
     } else if(indic==='mtev-lt3m'){
-      out.alerte='MTEV <3 mois sous AOD : si <1 mois → stratégie multidisciplinaire (R7.8). Sinon (1-3 mois), pas de relais (R7.9).';
+      out.alerte='MTEV <3 mois sous AOD : si <1 mois → stratégie multidisciplinaire. Sinon (1-3 mois), pas de relais.';
     } else if(indic==='mtev-gt3m'){
-      out.details.push('MTEV ≥3 mois : pas de relais héparinique (R7.9)');
+      out.details.push('MTEV ≥3 mois : pas de relais héparinique');
     }
 
     const jStop = derniere.indexOf('J-5')>=0?5:3;
@@ -1574,9 +1595,9 @@ function computePlan(mol,indic,rh,dfg,poids){
     }
     out.calendrier.push({j:'J0',t:'Procédure'});
 
-    out.reprisePost.push({titre:'Reprise AOD postop',txt:'Entre 48h et 72h après la procédure, schéma habituel, SANS dose de charge (R4.5 — nouveauté RFE 2026)'});
+    out.reprisePost.push({titre:'Reprise AOD postop',txt:'Entre 48h et 72h après la procédure, schéma habituel, SANS dose de charge (nouveauté)'});
     out.reprisePost.push({titre:'Thromboprophylaxie postop',txt:'Dès le lendemain matin si indication — HBPM préventive ou HNF calcique 5000 UI ×2/j (adapter au DFG)'});
-    out.reprisePost.push({titre:'Si reprise AOD impossible',txt:'HBPM curative (préférée à HNF) 48-72h postop — R4.6'});
+    out.reprisePost.push({titre:'Si reprise AOD impossible',txt:'HBPM curative (préférée à HNF) 48-72h postop'});
 
   } else if(isAVK){
     const stopMap = {warfarine:6, fluindione:5, acenocoumarol:4};
@@ -1584,28 +1605,28 @@ function computePlan(mol,indic,rh,dfg,poids){
     const inrCible = isVeryHi ? '1,2' : '1,5';
     out.titre=molLabel+' — Risque H '+(isVeryHi?'TRÈS ÉLEVÉ':'élevé')+' (DFG '+dfgLabel(dfg)+')';
     out.delai='Dernière prise J-'+jStop+', objectif INR ≤ '+inrCible+' à J-1';
-    out.details.push('RFE 2026 — R3.1 (warfarine J-6, fluindione J-5, acénocoumarol J-4)');
+    out.details.push('Warfarine J-6, fluindione J-5, acénocoumarol J-4');
     if(isVeryHi) out.details.push('Objectif INR ≤1,2 pour neurochir intracrânienne et procédures neuraxiales');
-    out.details.push('R3.2 : si INR > seuil à J-1 → Vit K 2-5 mg PO + INR J0 matin');
+    out.details.push('Si INR > seuil à J-1 → Vit K 2-5 mg PO + INR J0 matin');
 
     // Détermination relais + appel relaiHbpmDose si HBPM indiquée
     let needHBPM = false;
     if(indic==='fa'){
-      out.relais='PAS de relais héparinique pré-procédural (R5.2)';
+      out.relais='PAS de relais héparinique pré-procédural';
       out.details.push('FA sans ATCD AVC : pas de relais (essai BRIDGE, grade 1- fort)');
     } else if(indic==='fa-avc'){
-      out.relais='Relais pré-procédural HBPM curative (R5.3)';
+      out.relais='Relais pré-procédural HBPM curative';
       needHBPM = true;
     } else if(indic==='valve'){
-      out.relais='Relais pré-procédural HBPM curative — 2 INJ/j PRÉFÉRÉE (R6.1)';
+      out.relais='Relais pré-procédural HBPM curative — 2 INJ/j PRÉFÉRÉE';
       needHBPM = true;
-      out.details.push('Programmer la procédure le matin si possible (R6.2)');
+      out.details.push('Programmer la procédure le matin si possible');
     } else if(indic==='mtev-lt3m'){
-      out.relais='Relais pré-procédural HBPM curative (R7.4)';
+      out.relais='Relais pré-procédural HBPM curative';
       needHBPM = true;
-      out.details.push('Discuter filtre cave pré-procédural si MTEV <1 mois (R7.11)');
+      out.details.push('MTEV <1 mois : stratégie multidisciplinaire, ± report si possible, ± discussion filtre cave.');
     } else if(indic==='mtev-gt3m'){
-      out.relais='PAS de relais héparinique pré-procédural (R7.5)';
+      out.relais='PAS de relais héparinique pré-procédural';
       out.details.push('MTEV ≥3 mois : risque modéré — pas de relais');
     }
 
@@ -1621,11 +1642,11 @@ function computePlan(mol,indic,rh,dfg,poids){
         out.calendrier.push({j:'J-'+i,t:'⛑ Dernière prise AVK'});
       } else if(i>3){
         // J-5 et J-4 : RIEN DONNÉ (corrigé)
-        out.calendrier.push({j:'J-'+i,t:'⛔ Pas d\'AVK, pas de relais, pas d\'HBPM (R3.1 + RFE 2026 — relais HBPM débute à J-3)'});
+        out.calendrier.push({j:'J-'+i,t:'⛔ Pas d\'AVK, pas de relais, pas d\'HBPM (relais HBPM débute à J-3)'});
       } else if(i===3){
         if(needHBPM){
           if(dfg==='dfg-sev'||dfg==='dfg-term'){
-            out.calendrier.push({j:'J-3',t:'1ère injection HBPM (tinza ou énox 1×/j) le SOIR — schéma 2 doses uniquement (J-3 et J-2 soir)'});
+            out.calendrier.push({j:'J-3',t:'1ère injection le SOIR : HBPM (tinza/énox 1×/j) OU HNF calcique SC 333 UI/kg — voir doses précises ci-dessus'});
           } else if(indic==='valve'){
             out.calendrier.push({j:'J-3',t:'1ère injection HBPM (énoxaparine PRÉFÉRÉE 2/j) le SOIR'});
           } else {
@@ -1637,7 +1658,7 @@ function computePlan(mol,indic,rh,dfg,poids){
       } else if(i===2){
         if(needHBPM){
           if(dfg==='dfg-sev'||dfg==='dfg-term'){
-            out.calendrier.push({j:'J-2',t:'2ème injection HBPM le SOIR (DERNIÈRE DOSE — IRC sévère/terminale)'});
+            out.calendrier.push({j:'J-2',t:'HBPM : 2ème injection le SOIR (dernière dose). OU HNF calcique SC 250 UI/kg /12h (matin + soir)'});
           } else if(indic==='valve'){
             out.calendrier.push({j:'J-2',t:'Énoxaparine MATIN + SOIR (schéma 2/j)'});
           } else {
@@ -1650,7 +1671,7 @@ function computePlan(mol,indic,rh,dfg,poids){
         let txt = 'INR — Vit K 2-5 mg PO si INR > '+inrCible;
         if(needHBPM){
           if(dfg==='dfg-sev'||dfg==='dfg-term'){
-            txt += '. ⛔ AUCUNE injection HBPM ce jour (déjà arrêtée la veille au soir).';
+            txt += '. HBPM : ⛔ aucune injection (arrêtée la veille au soir). HNF calcique : 250 UI/kg SC le MATIN (dernière dose), rien le soir.';
           } else if(indic==='valve'){
             txt += '. Énoxaparine SC le MATIN (~8h) = DERNIÈRE DOSE. Pas d\'injection le soir.';
           } else {
@@ -1662,22 +1683,22 @@ function computePlan(mol,indic,rh,dfg,poids){
     }
     out.calendrier.push({j:'J0',t:'⚕ Procédure (INR ≤ '+inrCible+', dernière HBPM ≥12h)'});
 
-    out.reprisePost.push({titre:'Reprise AVK',txt:'Dans les 24h postop à la posologie habituelle, SANS dose de charge (R4.1)'});
+    out.reprisePost.push({titre:'Reprise AVK',txt:'Dans les 24h postop à la posologie habituelle, SANS dose de charge'});
     if(indic==='fa'||indic==='fa-avc'){
-      out.reprisePost.push({titre:'Post-op FA',txt:'Pas de relais postop, AVK seul (R5.4)'});
+      out.reprisePost.push({titre:'Post-op FA',txt:'Pas de relais postop, AVK seul'});
     } else if(indic==='valve'){
-      out.reprisePost.push({titre:'Post-op valve',txt:'Valve aortique double ailettes + RS + pas d\'ATCD throm : pas de relais si AVK <24h. Sinon : relais HBPM 2/j 48-72h postop, arrêt au 1er INR ≥2 (R6.3/R6.4)'});
+      out.reprisePost.push({titre:'Post-op valve',txt:'Valve aortique double ailettes + RS + pas d\'ATCD throm : pas de relais si AVK <24h. Sinon : relais HBPM 2/j 48-72h postop, arrêt au 1er INR ≥2'});
     } else if(indic==='mtev-lt3m'){
-      out.reprisePost.push({titre:'Post-op MTEV <3 mois',txt:'Relais HBPM curative 48-72h postop, arrêt au 1er INR ≥2 (R7.6)'});
+      out.reprisePost.push({titre:'Post-op MTEV <3 mois',txt:'Relais HBPM curative 48-72h postop, arrêt au 1er INR ≥2'});
     } else if(indic==='mtev-gt3m'){
-      out.reprisePost.push({titre:'Post-op MTEV ≥3 mois',txt:'Pas de relais si AVK repris dans les 24h (R7.7)'});
+      out.reprisePost.push({titre:'Post-op MTEV ≥3 mois',txt:'Pas de relais si AVK repris dans les 24h'});
     }
-    out.reprisePost.push({titre:'Règle du chevauchement',txt:'Héparines curatives arrêtées dès le 1er INR ≥ 2 (R4.3)'});
-    out.reprisePost.push({titre:'Si chevauchement non acceptable',txt:'PTH, rachis, éventration complexe : différer reprise AVK de quelques jours après reprise des héparines (R4.4)'});
+    out.reprisePost.push({titre:'Règle du chevauchement',txt:'Héparines curatives arrêtées dès le 1er INR ≥ 2'});
+    out.reprisePost.push({titre:'Si chevauchement non acceptable',txt:'PTH, rachis, éventration complexe : différer reprise AVK de quelques jours après reprise des héparines'});
   }
 
   if(dfg==='dfg-sev'||dfg==='dfg-term'){
-    out.details.push('IRC '+(dfg==='dfg-sev'?'sévère':'terminale')+' : adaptation HBPM ↓ doses + 2 doses uniquement (J-3 et J-2 soir, rien J-1).');
+    out.details.push('IRC '+(dfg==='dfg-sev'?'sévère : tinzaparine, énoxaparine OU HNF calcique SC':'terminale : tinzaparine OU HNF calcique SC')+'. HBPM : 2 doses uniquement (J-3 et J-2 soir). HNF calcique : 333 UI/kg J-3 soir puis 250 UI/kg/12h, dernière J-1 matin, sans dosage.');
   }
 
   return out;
@@ -1732,6 +1753,7 @@ function renderChir(){
   let h = '';
   CHIR_DATA.forEach((s)=>{
     h += '<div class="spec-card" onclick="toggleSpec(this)"><div class="spec-card-title">'+s.nom+' <span class="chev">▾</span></div><div class="spec-card-detail"><div class="risk-col">';
+    if(s.items.noarret && s.items.noarret.length) h += '<div class="risk-box" style="grid-column:1/-1;"><div class="risk-box-h noarret">Sans arrêt des anticoagulants</div><ul class="risk-list">'+s.items.noarret.map(i=>'<li>'+i+'</li>').join('')+'</ul></div>';
     if(s.items.low && s.items.low.length) h += '<div class="risk-box"><div class="risk-box-h low">Risque faible</div><ul class="risk-list">'+s.items.low.map(i=>'<li>'+i+'</li>').join('')+'</ul></div>';
     if(s.items.hi && s.items.hi.length) h += '<div class="risk-box"><div class="risk-box-h hi">Risque élevé</div><ul class="risk-list">'+s.items.hi.map(i=>'<li>'+i+'</li>').join('')+'</ul></div>';
     if(s.items.veryhi && s.items.veryhi.length) h += '<div class="risk-box" style="grid-column:1/-1;"><div class="risk-box-h veryhi">Risque très élevé</div><ul class="risk-list">'+s.items.veryhi.map(i=>'<li>'+i+'</li>').join('')+'</ul></div>';
@@ -1758,14 +1780,14 @@ function calcDose(){
   const W = poids||70;
 
   if(mol==='enox-cur'){
-    if(dfg<15){dose='Tinzaparine 175 UI/kg ×1/j préférée';sub='DFG <15 — énoxaparine NON recommandée. Tinzaparine '+Math.round(W*175)+' UI ×1/j SC';extra=warn('Nouveauté RFE 2026 : tinzaparine en IRC terminale (avis expert).');}
+    if(dfg<15){dose='Tinzaparine 175 UI/kg ×1/j préférée';sub='DFG <15 — énoxaparine NON recommandée. Tinzaparine '+Math.round(W*175)+' UI ×1/j SC';extra=warn('Tinzaparine en IRC terminale (avis expert).');}
     else if(dfg<30){dose=Math.round(W*100)+' UI × 1/j SC';sub='Nouveauté RFE 2026 : énoxaparine 100 UI/kg ×1/j en IRC sévère (DFG 15-29). Poids '+W+' kg.';extra=warn('Anti-Xa 4-6h après 3ème inj si traitement >72h. Objectif <1,5 UI/mL.');}
     else if(W>=100){dose='10 000 UI × 2/j SC (dose capée)';sub='Poids '+W+' kg ≥100 kg — dose capée RFE 2026';extra=info('Présentation maximale, 1 seule injection.');}
     else {dose=Math.round(W*100)+' UI × 2/j SC';sub='100 UI/kg ×2/j — Poids '+W+' kg';extra=info('Dernière injection 24h avant geste.');}
   } else if(mol==='tinza-cur'){
     if(W>=100){dose='18 000 UI × 1/j SC (dose capée)';sub='Poids '+W+' kg ≥100 kg';}
     else {dose=Math.round(W*175)+' UI × 1/j SC';sub='175 UI/kg ×1/j — Poids '+W+' kg';}
-    if(dfg<30) extra=warn('RFE 2026 : tinzaparine 175 UI/kg ×1/j possible en IRC sévère/terminale.');
+    if(dfg<30) extra=warn('Tinzaparine 175 UI/kg ×1/j possible en IRC sévère/terminale.');
   } else if(mol==='dalt-cur'){
     if(W>=100){dose='18 000 UI × 1/j SC (dose capée)';sub='Poids '+W+' kg ≥100 kg';}
     else {dose=Math.round(W*100)+' UI × 2/j SC';sub='100 UI/kg ×2/j — Poids '+W+' kg';}
@@ -1796,7 +1818,7 @@ function calcDose(){
     extra=warn('Pas de bolus péri-procédural. 1ère mesure anti-Xa H6.');
   } else if(mol==='hnf-sc-cur'){
     const dose1=Math.round(W*333);const dose2=Math.round(W*250);
-    dose='J-3 soir : '+dose1+' UI SC, puis '+dose2+' UI/12h, dernière dose J-1 matin';sub='Relais préop RFE 2026 (R10.5.2) — Poids '+W+' kg';
+    dose='J-3 soir : '+dose1+' UI SC, puis '+dose2+' UI/12h, dernière dose J-1 matin';sub='Relais préop RFE 2026 — Poids '+W+' kg';
     extra=info('Pas de surveillance biologique. Alternative à HNF IVSE en ambulatoire.');
   } else if(mol==='hnf-sc-prev'){
     dose='5 000 UI × 2-3/j SC';sub='Calciparine® préventive';
@@ -1939,13 +1961,23 @@ initPreopWizard();
 
 
 <script>
-if ('serviceWorker' in navigator) {
-  window.addEventListener('load', function () {
-    navigator.serviceWorker.register('./sw.js').catch(function (err) {
-      console.log('SW registration failed', err);
+/* PWA update helper — version 2026-06-27-v2 */
+(function() {
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', function() {
+      navigator.serviceWorker.register('./service-worker.js?v=2026-06-27-v2')
+        .then(function(reg) {
+          // Vérifie régulièrement s'il existe une nouvelle version
+          if (reg && reg.update) {
+            setTimeout(function() { reg.update(); }, 1500);
+          }
+        })
+        .catch(function(err) {
+          console.warn('Service worker non enregistré:', err);
+        });
     });
-  });
-}
+  }
+})();
 </script>
 
 </body>
